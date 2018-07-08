@@ -7,6 +7,7 @@ Here we introduce some interesting topic we discovered. Some of them are totally
 >In general, the PULL REQUEST let you tell others about changes you've pushed to a git repository. Once a pull request is sent, interested parties can review the set of changes, discuss potential modifications, and even push follow-up commits if necessary. Check [here](https://github.com/ZhaochengLi/Zhaocheng-s/blob/master/source/pdfs/pull_request_tutorial.pdf)
 
 It is very commonly used for team collaboration. <br/>
+
 &nbsp;&nbsp; 3. this idea is a huge help when you want something but you forgot the directory of it. By using ***find*** in command line properly, you can have the directory for the desired location of a file/folder. Check [here](https://github.com/ZhaochengLi/Zhaocheng-s/blob/master/source/pdfs/find_file_command_line.pdf)<br/>
 
 **Also, at the meantime, if you want to know more about bash shell command, please [check](https://github.com/ZhaochengLi/Zhaocheng-s/blob/master/source/pdfs/bash_shell_programming_linux.pdf)**<br/>
