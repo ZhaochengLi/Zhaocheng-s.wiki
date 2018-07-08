@@ -8,11 +8,11 @@ Here we introduce some interesting topic we discovered. Some of them are totally
 
 It is very commonly used for team collaboration. <br/>
 
-&nbsp;&nbsp; 3. this idea is a huge help when you want something but you forgot the directory of it. By using ***find*** in command line properly, you can have the directory for the desired location of a file/folder. Check [here](https://github.com/ZhaochengLi/Zhaocheng-s/blob/master/source/pdfs/find_file_command_line.pdf)<br/>
+&nbsp;&nbsp; 3. This idea is a huge help when you want something but you forgot the directory of it. By using ***find*** in command line properly, you can have the directory for the desired location of a file/folder. Check [here](https://github.com/ZhaochengLi/Zhaocheng-s/blob/master/source/pdfs/find_file_command_line.pdf)<br/>
 
 **Also, at the meantime, if you want to know more about bash shell command, please check [here](https://github.com/ZhaochengLi/Zhaocheng-s/blob/master/source/pdfs/bash_shell_programming_linux.pdf)**<br/>
 
-&nbsp;&nbsp; 4. there are alway lots of files starting at . so that you can not see them directly using ***ls*** in command. You can see them by typing ***ls -a***, ***ls -al*** to check all files including hidden files. The command ***ls -ld .?**** checks hidden files only. NOTICE that is you type ***hello.****, you want a file named hello with any datatype.
+&nbsp;&nbsp; 4. There are alway lots of files starting at . so that you can not see them directly using ***ls*** in command. You can see them by typing ***ls -a***, ***ls -al*** to check all files including hidden files. The command ***ls -ld .?**** checks hidden files only. NOTICE that is you type ***hello.****, you want a file named hello with any datatype.
 
 
 
