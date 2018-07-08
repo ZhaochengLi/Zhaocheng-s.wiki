@@ -1,0 +1,18 @@
+# Plug-in program
+## Editor: Zhaocheng
+### date: 2018-Jul-04 &nbsp; location: Victoria
+Here we introduce some interesting topic we discovered. Some of them are totally new to me, while some are known by me but I never dig any deeper on those.<br/>
+1. First of all, is an introduction to ***pnupg*** software to encrypt/decrypt sensitive information. [Click](./source/pdfs/pnupg/intro_to_gpg.pdf) to see full info, or see another simple file in the ***source/pdfs/pnupg*** directory.
+2. Secondly, what is ***PULL REQUEST*** for in GitHub exactly?
+>In general, the PULL REQUEST let you tell others about changes you've pushed to a git repository. Once a pull request is sent, interested parties can review the set of changes, discuss potential modifications, and even push follow-up commits if necessary. 
+
+It is very commonly used for team collaboration. <br/>
+&nbsp;&nbsp; 3. this idea is a huge help when you want something but you forgot the directory of it. By using ***find*** in command line properly, you can have the directory for the desired location of a file/folder.<br/>
+
+**Also, at the meantime, if you want to know more about bash shell command, please check**<br/>
+
+&nbsp;&nbsp; 4. there are alway lots of files starting at . so that you can not see them directly using ***ls*** in command. You can see them by typing ***ls -a***, ***ls -al*** to check all files including hidden files. The command ***ls -ld .?**** checks hidden files only. NOTICE that is you type ***hello.****, you want a file named hello with any datatype.
+
+
+
+
