@@ -15,6 +15,7 @@ I. CREATE A SCRIPT
 - UNIX script is similar to *AppleScript*
 - consisted of commands and a syntax
 - Note: Scripts are a sequence of commands, managed by the scripting language, to achieve a task. The easiest way of writing a script is to use a text editor, like OS X's build-in TestEdit.<br/><br/>
+
 Let's take an example:<br/>
 `#!/bin/bash`<br/>
 `echo "My Script is running." `<br/>
