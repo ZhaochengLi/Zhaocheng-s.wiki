@@ -1,6 +1,6 @@
 # Plug-in program
 ## Editor: Zhaocheng
-### date: 2018-Jul-04 &nbsp; location: Victoria
+### date: 2018-Jul-09 &nbsp; location: Victoria
 Here we introduce some interesting topic we discovered. Some of them are totally new to me, while some are known by me but I never dig any deeper on those.<br/>
 1. First of all, is an introduction to ***pnupg*** software to encrypt/decrypt sensitive information. [Click](https://github.com/ZhaochengLi/Zhaocheng-s/blob/master/source/pdfs/pnupg/intro_to_gpg.pdf) to see full info, or see another simple file in the ***source/pdfs/pnupg*** directory.
 2. Secondly, what is ***PULL REQUEST*** for in GitHub exactly?
