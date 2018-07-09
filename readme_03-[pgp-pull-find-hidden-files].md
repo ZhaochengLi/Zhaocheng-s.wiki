@@ -1,4 +1,4 @@
-# Plug-in program
+# GPG/pull-request/find/hidden-files
 ## Editor: Zhaocheng
 ### date: 2018-Jul-09 &nbsp; location: Victoria
 Here we introduce some interesting topic we discovered. Some of them are totally new to me, while some are known by me but I never dig any deeper on those.<br/>
