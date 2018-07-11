@@ -12,7 +12,9 @@ We will try several commands (noticing that you can always find a fully detailed
 6. A FUN ONE!!! Creating Shell Aliases for frequently launched GUI Apps. just for SAVING TIME. We will take the aforementioned Adobe Photoshop app as an example since the file name id lengthy, so here's how we'll do this with the MAC OS X default Bash shell:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ First launch the profile or .bash_profile into a text editor: `nano .profile` or `open -e .profile`. 
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Ignoring whatever else may be in this file (it could be empty also), add the following to a new line: `alias photoshop="open -a Adobe\ Photoshop\ CS"`. This create an alias.
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ So next time, instead of typing `open -a Adobe\ Photoshop\ CS`, we simply type `photoshop`. Save .profile and you are on your way! Be sure to pick an alias to a command that does not already exist.
 
 Attaching the full version of the resource: [HERE](https://github.com/ZhaochengLi/Zhaocheng-s/blob/master/source/pdfs/Launch_GUI_Applications_from_Terminal.pdf)
