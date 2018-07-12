@@ -16,8 +16,4 @@ PART TWO:
 
 Next we are talking about the some usages of * in command line.
 
-![pic1](https://github.com/ZhaochengLi/Zhaocheng-s/blob/master/source/images/use_star_01.png)
-
-![pic2](https://github.com/ZhaochengLi/Zhaocheng-s/blob/master/source/images/use_star_02.png)
-
-It is very often used when you working on a pile of files with similar characters in their names or their extension.
+It is very often used when you working on a pile of files with similar characters in their names or their extension. You can type out the same words and use * to represent all kinds of differences, meaning that you are dealing "all files having the similar format".
