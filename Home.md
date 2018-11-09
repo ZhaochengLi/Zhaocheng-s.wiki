@@ -1,4 +1,4 @@
-All Files in the wiki written and edited by Zhaocheng Li in use of study and research only.
+All Files in the wiki written and edited by Zhaocheng Li **in use of study and research only**.
 
 I may reference online resources in my documents. And They will be explicitly mentioned in my files.
 
