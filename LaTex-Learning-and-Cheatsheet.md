@@ -71,8 +71,6 @@ letter | for letters
 slides | for slides? rarely used.
 beamer | slides in the beamer class format.
 
-ahaha
-
 Reserved characters | format | functions
 --------------------|--------|----------
 `#` | `\#` | macro parameter
@@ -84,3 +82,5 @@ Reserved characters | format | functions
 `{,}` | `\{,\}` | processing block
 `~` | `\~` | unbreakable space, use it whenever you want to leave a space which is unbreakable
 `\` | `\` | starting commands
+
+### For more examples, I will push a ipython file to illustrate.
