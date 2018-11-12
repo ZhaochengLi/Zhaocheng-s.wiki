@@ -83,4 +83,83 @@ Reserved characters | format | functions
 `~` | `\~` | unbreakable space, use it whenever you want to leave a space which is unbreakable
 `\` | `\` | starting commands
 
-### For more examples, I will push a ipython file to illustrate.
+<br/>**There are many other applications**
+<br/>1.**Highlight the texts** [package to use: `\usepackage{color,soul}`]
+
+Text highlight code | Effects
+--------------------|--------
+`\hl{foo me once, shame on you.}`| highlight text!
+`\hl{\textbf{foo me twice, shame on me.}}`| highlight and bold text!
+`\textcolor{red}{This is a man's world.}`| specific color on text, red here!
+`\textcolor{blue}{But it would be nothing.}`| same with blue
+`\textcolor{green}{Nothing!}`| with green
+`\textbf{\textcolor{red}{\hl{Without woman and girl}}}` | highlight! Bold! Color text three combo!!!
+`\textcolor{blue}{\textbf{\hl{Happy Holiday!}}}`| alternative with blue color
+
+<br/>2. Order the theorems/definitions:
+- the structures of theorems and definitions are defined usually in `report` document class
+- use the package `\usepackage{amsthm}`
+- we need to classify two mutually exclusive `\newtheorem` commands, noticing the order of `{}` and `[]`
+
+When we use<br/>
+                        
+                                 `\newtheorem{defn}{Definition}[thm]`
+
+We define a theorem-like structure named `defn`, and `Definition` will appear in pdf, the counter of it will subordinated to `thm`, i.e., if the last theorem is ordered as `theorem 1.1`, the first definition would be like `Definition 1.1.1`.
+
+When we use
+
+                                 `\newtheorem{thm}[chapter]{Theorem}`
+
+We define a theorem-like structure named `thm`, and `Theorem` will appear in pdf, notice that the counter will share with the previously defined counter, here it is `thm`, so it is no longer one subordinated to another, both are at the same level and continue counted.
+
+For example, in comparison. If we type
+```latex
+\documentclass[12pt]{report}
+\usepackage{amsthm}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{defn}{Definition}[thm]
+\begin{document}
+	\chapter{Test}
+	\section{Test}
+	\begin{defn}Test\end{defn}
+	\begin{thm}Test\end{thm}
+	\begin{defn}Test\end{defn}
+	\begin{thm}Test\end{thm}
+\end{document}
+```
+<br/> And the output will be like:
+```text
+Chapter 1
+Text
+1.1 Test 
+Definition 1.1.1. Test
+Theorem 1.1.2. Test 
+Definition 1.1.3. Test 
+Theorem 1.1.4. Test
+```
+<br/>However if we type the other kind, it would become a little wired.
+```latex
+\documentclass[12pt]{report}
+\usepackage{amsthm}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{defn}[thm]{Definition}
+\begin{document}
+	\chapter{Test}
+	\section{Test}
+	\begin{defn}Test\end{defn}
+	\begin{thm}Test\end{thm}
+	\begin{defn}Test\end{defn}
+	\begin{thm}Test\end{thm}
+\end{document}
+```
+<br/>The output becomes
+```text
+Chapter 1 
+Test
+1.1 Test 
+Definition 1.1.0.1. Test
+Theorem 1.1.1. Test 
+Definition 1.1.1.1. Test 
+Theorem 1.1.2. Test
+```
