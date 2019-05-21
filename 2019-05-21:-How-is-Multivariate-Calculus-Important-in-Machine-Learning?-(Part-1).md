@@ -34,3 +34,30 @@
 - The optimization problem;
 - In gradient descend, it is used to find the local and global maxima.
 
+Let's assume we are attempting to forecast a variable dependent on multiple variables. E.g., we want to predict monthly rainfall which is dependent on temperature, wind speed and so on. Then we can decide to use the linear regression algorithm.
+
+Linear algorithm with multiple variables is known as multiple linear regression.
+
+The purpose os the linear regression is to fit the actual values as closely as possible. We quantify the difference between the predicted and actual values by using a loss (or cost) function. This loss function could be based on the ***mean squared error(MSE)*** or ***root mean squared error*** algorithms.
+
+Then we are going to repeat the exercise until the loss function converges and we reach the minimum value. When an algorithms meets its target, it known as converging. **This is achieved by using the gradient descend algorithm which internally depends on the techniques of multivariate partial calculus.**
+
+***Learn More About MSE***
+- It is the mean of the residuals (error) squared.
+- Residual is the difference of fitted values y-hat and actual values y. Some residuals would be positive and some would be negative, so we square them and sum up. This is known as sum of squared residuals: SSR
+- We can calculate the mean of y from the points of y. And calculate the difference between value of best fit line and mean of Y. Square the differences and then sum the values. This final value is known as sum of squared deviations of y from its mean: ESS (Explained Sum of Square)
+
+***Root Mean Squared Error***
+1. Calculate the difference between the prediction and actual observation.
+2. Square the difference
+3. Sum the squared difference
+4. Divide the sum of squared differences by total number of observations.
+5. Calculate the square root of it.
+
+Remember the aim of the algorithms is to compute the difference between actual and predicted values. The closer the fit, the lower the value of the cost function and better trained the algorithm is.
+
+Every time we run the regression algorithm, we change the values of the inputs, and compute the outputs and calculate the cost function. But we do not know how to change.
+
+***Understanding Gradient Descent***
+- The Gradient Descent relies heavily on multivariate calculus to find the minimum points.
+- The algorithm "GD" is used to find the minima and/or maxima of a function. The function could be the cost of a machine learning algorithm.
