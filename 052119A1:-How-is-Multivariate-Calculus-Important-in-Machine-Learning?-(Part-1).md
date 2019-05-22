@@ -61,3 +61,8 @@ Every time we run the regression algorithm, we change the values of the inputs, 
 ***Understanding Gradient Descent***
 - The Gradient Descent relies heavily on multivariate calculus to find the minimum points.
 - The algorithm "GD" is used to find the minima and/or maxima of a function. The function could be the cost of a machine learning algorithm.
+
+Here we use a term called "the learning rate", denoted as *alpha*. Gradient descend finds the rate of change of the variables and adjusts to move towards the minimum point. The minimum point in this case is the values of the input variables which will give us the minimum value for the cost function.
+- If there are two more variables involved then you will need to compute partial derivatives with respect to both of the variables individually.
+- The minimum point is when the derivative is 0.
+- To find gradient descend for multiple variables, we will have to treat each variables separately by making all of the other variables constant and then find the partial derivative of the function.
