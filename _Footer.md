@@ -1,0 +1,1 @@
+Detail makes the perfect; One coin a day makes a fortune.
