@@ -219,12 +219,42 @@ HTML: Hypertext Markup Language
     Element | Description
     --- | ---
     a | An anchor or hypertext link
-    abbr | Abbreviation
-    b | Added visual attention, such as keywords(bold)
+    **abbr** | **Abbreviation**
+    **b** | **Added visual attention, such as keywords(bold)**
     bdi | Indicates text that may have directional requirements
     bdo | Bidirectional override; explicitly indicates text direction (left to right, **ltr**, or right to left, **rtl**)
     br | Line break
     cite | Citation, a reference to the title of a work, such as a book title
     code | Computer code sample
     data | Machine-readable equivalent dates, time, weights, and other measurable values
-    
+    del | Deleted text; indicates an edit made to a document
+    **dfn** | **The defining instance or first occurrence of a term**
+    **em** | **Emphasized text**
+    **i** | **Alternative voice (italic)**
+    ins | Inserted text; indicates an insertion in a document
+    kbd | Keyboard; text entered by a user (for technical documents)
+    **mark** | **Contextually relevant text (highlighted text)**
+    **q** | **Short, inline quotation**
+    ruby, rt, rp | Provides annotations or pronumciation guides under East Asian typography and ideographs
+    **s** | **Incorrect text (strike-through)**
+    **small** | **Small print, such as a copyright or legal notice (displayed in a smaller type size)**
+    samp | Sample output from programs
+    **strong** | **Content of strong importance**
+    span | Generic phrase content
+    sub | Subscript
+    sup | Superscript
+    **time** | **Machine-readable time data**
+    **u** | **Underlined**
+    var | A variable or program argument (for technical documents)
+    wbr | word break    
+
+    - Examples
+
+            <p>When checking out of the hotel, <strong>drop the keys in the red box by the front desk</strong>.</p>
+            // strong indicates that a word or phrase as important
+
+            // the abbr element provides useful information for search engines, screen renders, and other devices.
+            // the title attribute provides the long version of the shortened term
+            <abbr title="Points">pts</abbr>
+
+
