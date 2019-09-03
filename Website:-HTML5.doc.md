@@ -425,6 +425,41 @@ the **iframe** element lets you to embed a separated HTML document or other reso
         </iframe>
 
 ### Table Markup
+Tables may be used to organize calendars, schedules, statistics, or other types of information. Note the "data" does not necessarily mean numbers. A table cell may contain any sort of information, including numbers, text numbers, and even images and multimeadia objects.
+
+        <table>...</table> // tabular content (rows and columns)
+        <tr>...</tr> // table row
+        <th>...</th> // table header
+        <td>...</td> // table cell data
+
+        // here is an example
+        <table>
+            <tr> 
+                <th>Menu item</th> 
+                <th>Calories</th> 
+                <th>Fat(g)</th> 
+            </tr>
+            <tr> 
+                <th>Chicken Noodle Soup</th> 
+                <th>120</th> 
+                <th>2</th> 
+            </tr>
+            <tr> 
+                <th>Caesar Salad</th> 
+                <th>400</th> 
+                <th>26</th> 
+            </tr>
+        </table>
+
+Here is what it looks like:
+
+<table>
+<tr> <th>Menu item</th> <th>Calories</th> <th>Fat(g)</th> </tr>
+<tr> <th>Chicken Noodle Soup</th> <th>120</th> <th>2</th> </tr>
+<tr> <th>Caesar Salad</th> <th>400</th> <th>26</th> </tr>
+</table>
+
+
 
 
 
