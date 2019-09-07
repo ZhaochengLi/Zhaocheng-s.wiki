@@ -33,5 +33,17 @@ Cascading Style Sheets (CSS) is the W3C standard for defining the presentation o
             }
 
 3. Attaching the styles to the document. We embedded the style sheet right in the document using the **style** element. That is just one of the three ways that style information can be applied to an HTML document.
-- External style sheets.
-- Embedded style sheets.
+- External style sheets. An external style sheet is a separate, text-only document that contains a number of style rules. It must be named with the *.css* suffix.
+- Embedded style sheets. This is placed in a document using the **style** element, and its rules apply only to that document. **The style element must be placed in the head of the document**.
+
+        <head>
+            <title>Required document title here</title>
+            <style>
+                /* style rules go here */
+            </style>
+        </head>
+
+- Inline styles. You can apply properties and values to a single element using **style** attribute in the element itself:
+
+        <h1 style="color: red; margin-top: 2em">Introduction</h1>
+
