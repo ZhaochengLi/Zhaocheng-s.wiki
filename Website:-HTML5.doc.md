@@ -425,6 +425,10 @@ the **iframe** element lets you to embed a separated HTML document or other reso
         </iframe>
 
 ### Table Markup
+- [Advanced Table Elements](#advanced-table-elements)
+- [Spanning Cells](#spanning-cells)
+- [Table Accessibility](#table-accessibility)
+
 Tables may be used to organize calendars, schedules, statistics, or other types of information. Note the "data" does not necessarily mean numbers. A table cell may contain any sort of information, including numbers, text numbers, and even images and multimeadia objects.
 
         <table>...</table> // tabular content (rows and columns)
@@ -459,11 +463,186 @@ Here is what it looks like:
 <tr> <th>Caesar Salad</th> <th>400</th> <th>26</th> </tr>
 </table>
 
+#### Advanced Table Elements
+The sample table in this section has been stripped down to its bare essential to make its structure clear while you learn how tables work. It is worth noting, however, there are other talbe elements and attributes that offer more complex semantic descriptions and improve the **accessibility** of tabular content. **A thoroughly marked-up version of the sample table** might look like this:
 
+        <table>
+            <caption>Nutritional Information (Calories and Fat Content)</caption>
+            <col span="1" class="itemname">
+            <colgroup id="data">
+                <col span="1" class="calories">
+                <col span="1" class="fat">
+            </colgroup>
+            
+            <thead>
+                <tr>
+                    <th scope="col">Menu Item</th>
+                    <th scope="col">Calories</th>
+                    <th scope="col">Fat(g)</th>
+                </tr>
+            </thead>
 
+            <tbody>
+                <tr>
+                    <td>Chicken noodle soup</td>
+                    <td>120</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>Caesae salad</td>
+                    <td>400</td>
+                    <td>26</td>
+                </tr>
+            </tbody>
+        </table>
 
+- **Row Group Elements**, you can describe rows of groups of rows as belonging to a header, footer, or the body of a table using the **thead**, **tfoot**, and **tbody** elements, respectively. Some user agents (another word for a browsing device) may repeat the header and footer rows on a tables that span multiple pages. Authors may also use these elements to apply styles to various regions of a table.
+- Column may be identified with the **col** element or put into groups using the **colgroup** element. This is useful for adding semantic context to information in columns and may be used to calculate the width of tables more quickly. Notice that there is no content in the column elements; it just describes the columns before the actual table data begins.
 
+#### Spanning Cells
+It is one fundamental feature of table structure, which is the stretching of a cell to cover several rows or columns. Spanning cells allow you to create complex table structures, but it has the side effect of making the markup a little more difficult to keep track of. **You make a header or data cell span by adding the *colspan* or *rowspan* attributes.**
 
+- Column spans, created with the **colspan** attribute in the **td** or **th** element, stretch a cell to the right to span over the subsequent column. Here is an example which makes a header apply to two columns.
 
+        <table>
+            <tr>
+                <th colspan="2">Fat</th>
+            </tr>
+            <tr>
+                <td>Saturated Fat(g)</td>
+                <td>Unsaturated Fat(g)</td>
+            </tr>
+        </table>
 
+- Row spans, created by the **rowspan** attribute.
+
+        <table>
+            <tr>
+                <th colspan="3">Serving Size</th>
+                <td>Small (8oz.)</td>
+            </tr>
+            <tr>
+                <td>Medium (16oz.)</td>
+            </tr>
+            <tr>
+                <td>Large (24oz.)</td>
+            </tr>
+        </table>
+
+#### Table Accessibility
+It is important to let the user understand what your table is for.
+
+We use **caption** element to give a table a title or brief description that displays next to the table. You can use it to describe the table's contents or provide hints on how it is structured. The **caption** element must be the first thing within the **table** element.
+
+        <table>
+            <caption>Nutritional Information (Calories and far content)</caption>
+            <tr> 
+                <th>Menu item</th> 
+                <th>Calories</th> 
+                <th>Fat(g)</th> 
+            </tr>
+            <tr> 
+                <th>Chicken Noodle Soup</th> 
+                <th>120</th> 
+                <th>2</th> 
+            </tr>
+            <tr> 
+                <th>Caesar Salad</th> 
+                <th>400</th> 
+                <th>26</th> 
+            </tr>
+        </table>
+
+- Connecting cells and headers. Sometimes we are confused about which header applying to which cells. The **scope** attribute associates a table header with the row, column, group of rows (such as **tbody**), or column group in which it appears using the values **row**, **column**, **rowgroup**, or **colgroup**, respectively. This example uses the **scope** to declare that a header cell applies to the current row.
+
+        <tr>
+            <th scope="row">Mars</th>
+            <td>.95</td>
+            <td>.62</td>
+        </tr>
+
+- and for really complicated tables in which **scope** is not sufficient to associate a table data cell with its respective header (such as when the table contains multiple spanned cells)， the **headers** attribute is used in the **td** element to explicitely tie it to a header's **id** value. In this example, the cell content ".38" is tied to the header "Diameter measured in earths",
+ 
+    <th id="diameter">Diameter measured in earths</th>
+    ... other cells
+    <td headers="diameter">.38</td>
+    ... many other cells
+
+### Forms
+It did not take long for the web to shift from a network of pages to read to a place where you went to get things done -- making purchases, booking plane tickets, signing petitions, searching a site, posting a tweet... . **All of these interactions are handled by forms**.
+
+- [How Forms Work](#how-forms-work)
+- [The Form Element](#the-form-element)
+- [Variables and Content](#variables-and-content)
+- [The Great Form Control Roundup]
+- [Form Accessibility Features](#form-accessibility-features)
+- [Form Layout and Design](#form-layout-and-design)
+
+#### How Froms Work
+There are two parts to a working form. **The first part is the form that you see on the page itself that is created using HTML markup**. Froms are made up of buttons, unput firlds, and drop-down manus (collectively known as **form control**) used to collect information from the user. From may also contain text and other elements.
+
+The other component of a web form is **an application or script on the server that processes the information collected by the form and returns an appropriate response**.
+
+After an user takes the form and submits with his/her answers. The web application also returns a response. The kind of response sent back depends on the content and purpose of the form. Here, the response is a simple web page that contains a thank you for signing up for the mailing list. Other applications might respond by reloading the HTML form page with updated information, by moving the use on to another related form page, or by issuing an error message if the form is not filled out correctly, to name only a few examples.
+
+#### The Form Elements
+
+        <form>...</form> // Interactive Form
+
+The **form** element is a container for all the content of the form, including some number of form controls, such as text entry fields and buttons.
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Mailing List Signup</title>
+            <meta charset="utf-8">
+        </head>
+        <body>
+            <h1>Mailing List Signup</h1>
+            
+            <form action="/mailinglist.php" method="post">
+                <fieldset>
+                <legend>Join our email list</legend>
+                <p>Get new about the band such as tour dates and special MP3 releases sent to your own in-box.</p>
+            <ol>
+                <li><label for="firstlast">Name:</label>
+                    <input type="text" name="username" id="firstlast"></li>
+                <li><label for="email">Email:</label>
+                    <input type="text" name="email" id="email"></li>
+            </ol>
+            <input type="submit" value="Submit">
+            </fieldset>
+            </form>
+        </body>
+        </html>
+
+And we are going to mention some attributes of **form**.
+
+- the **action** attribute provides the location (URL) of the application or script (sometimes called the action page) that will be used to process the form. The web forms may be processed using one of the following technologies:
+    - PHP(.php) is an open source scripting language most commonly used with the **Apache web server**;
+    - Microsoft's ASP.NET(Active Server Pages)(.asp) is a programming environment for the Microsoft Internet Information Server (IIS).
+    - Ruby on Rails. Ruby is the programming language that is used with the Rails platform. Many popular wab application are built with it.
+    - JavaServer Pages (.jsp) is a Java-based technology similar to ASP.
+    - Python is a popular scripting language for web and server applications.
+
+- the **method** attribute specifies how the information should be sent to the server. After the browser encodes that information for its trip to the server, there are only two ways for sending this encoded data to the server: **POST** and **GET**, indicated using the **method** attribtute in the **form** element. The method is optional and will default to **GET** if omitted.
+    - the **POST** method. When the form's method is set to **POST**, the browser sends a separated server request containing some special headers followed by the data. Only the server sees the content of this request, **thus it is the best method for sending secure information such as credit card or other personal information**. The **POST** method is also preferable for sending a lot of data, such as a lengthy text entry, because there is no character limit as there is for **GET**.
+    - the **GET** method, the encoded form data gets tacked right onto the URL sent ot the server. A question mark character separated the URL from the following data. The **GET** method is appropriate if you want users to be able to bookmark the results of a form submission (such as a list of search results). Because the content of the form is in plain sight, **GET** is not appropriate for forms with private information or financial information. In addition, **GET** may not be used when the form is used to upload a file.
+
+#### Content and Variables
+To use technical term, "username" and "email" are two **variables** collected by the form. The data entered by the user is the **value** or **content** of the variable.
+
+- the **name** attribute provides the variable name for the control. The text gathered by a **textarea** element is defined as the "comment" variable:
+      
+        <textarea name="comment" rows="4" cols="45" placeholder="leave us a comment."><textarea>
+
+after the user enters a comment, it would be passed to the server as a name/value (variable/content) pair like this:
+
+        comment=This%20is%20the%20best%20band%20ever%21
+
+**All the control elements must include a name attribute so the form-processing application can sort the information**. You may include a **name** attribute for **submit** and **reset** button elements, but they are not required, bacause they habe special functions not related to data collection.
+
+- When naming the variables, you can not just name controls willy-nilly. The web application that processes the data is programmed to look for specific vatiable names. If you are designing a form to work with a preexisting application or script, you need to find out specific variable names to use in the form so they are speaking the same language.
+
+#### The Great Form Control Roundup
 
