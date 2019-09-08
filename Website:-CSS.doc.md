@@ -87,6 +87,7 @@ Cascading Style Sheets (CSS) is the W3C standard for defining the presentation o
 ### Formatting Text
 - [The Font Properties](#the-font-properties)
 - [Changing Text Color](#changing-text-color)
+- [A Few More Selector Types](#a-few-more-selector-types)
 - [Text Line Adjustments](#text-line-adjustments)
 - [Underlines and Other "Decorations"](#underlines-and-other-decorations)
 - [Changing Capitalization](#changing-capitalization)
