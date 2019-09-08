@@ -202,7 +202,164 @@ At a glance, the font-related properties:
         h1 {color #666666;}
 
 #### A Few More Selector Types
-- Element selectors
-- Grouped selectors
-- Descendant selectors
+- **Element selectors**
+
+        p {color: navy;}
+
+- **Grouped selectors**
+
+        p, ul, td {color: navy;}
+
+- **Descendant selectors**. A descendant selector targets elements that are contained within (and therefore are descendant of) another element.
+
+        li em {color: olive;}
+        ol a em {font-variant: small-caps;}
+
+- **ID selectors**. We learned about the *id* attribute that gives an element a unique identifying name. The *id* attribute can be used with any HTML element, and it is commonly used to give meaning to the generic **div** and **span** elements. **ID selectors** allow you to target elements by their *id* values.
+
+        <li id="catalog1234">Happy Face T-thirt</li>
+        
+        li#catalog1234 {color: red;}
+        // or
+        #catalog1234 {color: red;}
+        // or you can also use ID selector as part of a contextual selector
+        #links li {margin-left: 10px;}
+
+- **Class selectors**. As we learned before, the *class* identifier is used to classify elements into a conceptual group. Unlike the *id* attribute, multiple elements may share a class name. Not only that but an element may belong to more than one class. You can target elements belonging to the same class with a **class selector**. Class names are indicated with a period (.) at the beginning of the selector.
+
+        //suppose we have a class="special"
+        p.special {color: orange;}
+        // or simply
+        .special {color: orange;}
+
+- **Universal selector**, we use an universal element selector (*) to match any element
+
+        // all element
+        * {color:gray;}
+        // all in id="intro"
+        #intro * {color: gray;}
+
+**Specificity**, the actual system CSS uses for calculating selector specificity is quite complicated, but this list of selector types **from most to least specific** should serve you well in most scenarios.
+- ID selectors
+- Class selectors
+- Contextual selectors
+- Individual element selectors
+
+#### Text Line Adjustments
+
+##### line-height: to specify a "minimum" distance because it you put a tall image or large characters on a line, the height of that line will expand to accommodate it.
+- Value: number / leangth measurement / percentage / normal / inherit
+- Default: normal
+- Applies to: all elements
+- Inherits: yes
+- Examples:
+
+        p {line-height: 2;} // it acts as a scaling factor that is multiplied by the current font size to calculate the line-height value.
+        p {line-height: 2em;}
+        p {line-height: 150%;}
+
+##### text-indent: it indents the first line of text by a specified amount.
+- Value: length measurement / percentage / inherit
+- Default: 0
+- Applies to: block-level elements, table cells, and inline blocks
+- Inherits: yes
+- Examples:
+
+        p#1 {text-indent: 2em;}
+        p#2 {text-indent: 25%;}
+        p#3 {text-indent: -35px} // other direction
+
+##### text-align: horizontal alignment
+- Value: left / right / center / justify / inherit
+- Default: *left* for languages that read left to right; *right* for languages that read right to left
+- Applies to: block-level elements, table cells, and inline blocks
+- Inherits: yes
+- Examples:
+    - **text-align: left**: aligns text on the left margin;
+    - **text-align: right**: aligns text on the right margin;
+    - **text-align: center**: centers text in the text block;
+    - **text-align: justify**: aligns text on both left and right margins;
+
+#### Underlines and Other Decorations
+
+##### text-decoration: to put a line under, or through text
+Value: none / underline / overline / line-through / blink
+Default: none
+Applies to: all elements
+Inherits: no, but since lines are drawn across child elements, they may look like they are "decorated" too.
+Examples:
+
+        a {text-decoration: blink;} // makes text flash on and off
+
+##### text-transform:
+Value: none / capitalize / lowercase / uppercase / inherit
+Default: none
+Applies to: all element
+Inherits: yes
+Examples: 
+    - text-transform: capitalize // capitalizes the fitst letter of each word
+
+#### Spaced Out
+
+##### letter-spacing: to insert space between letters
+Values: length measurement / normal / inherit
+Default: normal
+Applies to: all elements
+Inherits: yes
+Examples:
+
+        p {letter-spacing: 8px;}
+
+##### word-spacing: to insert space between words
+Values: length measurement / normal / inherit
+Default: normal
+Applies to: all elements
+Inherits: yes
+Examples:
+
+        p {word-spacing: 1.5em;}
+
+#### Text Shadow
+
+##### text-shadow: text shadows are drawn behind the text but in front of the background and border if there is one.
+Values: 'horizontal offset' 'vertical offset' 'blur radius' 'color' / none
+Default: none
+Applies to: all elements
+Inherits: yes
+Examples:
+
+        h1 {
+             color: darkgreen;
+             text-shadow: .2em .2em .05em silver;
+        }
+
+**There are some predefined beautiful templates online, you can browse if you need.**
+
+#### Changing List Bullets and Numbers
+
+##### list-style-type: to select the type of marker that appears before each list item.
+Values: none / disc / circle / square / decimal / decimal-leading-zero / lower-alpha / upper-alpha / lower-latin / upper-latin / lower-roman / upper-roman / lower-greek / inherit
+Default: disc
+Applies to: ul, ol, and li (or elements whose display value is *list-item*)
+Inherits: yes
+
+##### list-style-position: to pull the bullet inside the content area so it runs into the list content.
+Values: inside / outside / inherit
+Default: outside
+Applies to: ul, ol, and li (or ... *list-item*)
+Inherits: yes
+
+##### list-style-image: to use your own image as a bullet
+Values: url / none / inherit
+Default: none
+Applies to: ... ... same as above
+Inherits: yes
+Examples:
+
+        // we can use list-style-type as backup in case the image does not display or the property is not supported by the browser or other user agent
+        ul {
+             list-style-image: url(/images/happy.gif);
+             list-style-type: circle;
+             list-style-position: outside;
+        }
 
