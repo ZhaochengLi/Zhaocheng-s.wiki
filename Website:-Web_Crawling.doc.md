@@ -26,10 +26,10 @@
 - **What web-crawling mainly does is to catch those elements for information**.
 - We will use **Python** to accomplish it. There are two steps.
     - Use Python to browse the source code of a website;
-    - Match the elements in source code by using **Regular Explression of Python**. This is a preferable method for **entry-level** matching only. For more advanced needs, we will use **BeautifulSoup**.
+    - Match the elements in source code by using [**Regular Explression of Python**](https://github.com/ZhaochengLi/Zhaocheng-s/wiki/Website:-RegEx_%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F.doc). This is a preferable method for **entry-level** matching only. For more advanced needs, we will use **BeautifulSoup**.
 
 ### 解析网页: 基础
-
 ### 解析网页: CSS
-
 ### 解析网页: 正则表达
+
+- 为了更好理解和实际运用，我们将剩下课题放下Jupyter Notebook的[project](#)下运行。
