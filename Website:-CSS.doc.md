@@ -339,23 +339,23 @@ Examples:
 #### Changing List Bullets and Numbers
 
 ##### list-style-type: to select the type of marker that appears before each list item.
-Values: none / disc / circle / square / decimal / decimal-leading-zero / lower-alpha / upper-alpha / lower-latin / upper-latin / lower-roman / upper-roman / lower-greek / inherit
-Default: disc
-Applies to: ul, ol, and li (or elements whose display value is *list-item*)
-Inherits: yes
+- Values: none / disc / circle / square / decimal / decimal-leading-zero / lower-alpha / upper-alpha / lower-latin / upper-latin / lower-roman / upper-roman / lower-greek / inherit
+- Default: disc
+- Applies to: ul, ol, and li (or elements whose display value is *list-item*)
+- Inherits: yes
 
 ##### list-style-position: to pull the bullet inside the content area so it runs into the list content.
-Values: inside / outside / inherit
-Default: outside
-Applies to: ul, ol, and li (or ... *list-item*)
-Inherits: yes
+- Values: inside / outside / inherit
+- Default: outside
+- Applies to: ul, ol, and li (or ... *list-item*)
+- Inherits: yes
 
 ##### list-style-image: to use your own image as a bullet
-Values: url / none / inherit
-Default: none
-Applies to: ... ... same as above
-Inherits: yes
-Examples:
+- Values: url / none / inherit
+- Default: none
+- Applies to: ... ... same as above
+- Inherits: yes
+- Examples:
 
         // we can use list-style-type as backup in case the image does not display or the property is not supported by the browser or other user agent
         ul {
@@ -363,4 +363,149 @@ Examples:
              list-style-type: circle;
              list-style-position: outside;
         }
+
+<br>
+
+### Colors and Backgrounds
+- [Specifying Color Values](#)
+- [Foreground Color](#)
+- [Backgorund Color](#)
+- [Playing with Opacity](#)
+- [Introducing ... Pseudo-class Selectors](#)
+- [Pseudo-element Selectors](#)
+- [Attribute Selectors](#)
+- [Background Images](#)
+- [The Shorthand Backgorund Property](#)
+- [Like A Rainbow (Gradients)](#)
+- [External Style Sheets](#)
+
+#### Specifying Color Values
+There are two main way to specify colors in style sheets:
+- with a predefined color name: `color: red;`
+- with a numeric value that describes a particular RGB color (the color model on computer monitors): `color: #FF0000;`
+
+**color names**
+
+        color: silver;
+        background-color: gray;
+
+**RGB color values**
+- another common way to specify a color is by its RGB value.
+- computers create the colors you see on a moniter by combining three colors of light: red, green, and blue. This is known as the **RGB color model**. You can provide recipes (of sorts) for colors by telling the computer how much of each color to mix in.
+- CSS allows RGB color values to be specified in a number of formats. We could add it to a style sheet by listing each value on a scale from 0 to 255.
+
+        color: rgb(200, 178, 230);
+        // less common
+        color: rgb(78%, 70%, 90%);
+        // six-digit hexadecimal version that we saw in the color pickers. These six digits represent the same three RGB values, except they have been converted into hexadecimal (or hex for short) equivalents.
+        color: #C8B2E6; // notice #FFCC00 = #FC0
+
+**RGBa color**
+- it allows you to specify a color and also make it as transparent or as opaque as you like. The "a" is an additional channel that controls the level of transparency on a scale from 0(fully transparent) to 1(fully opaque).
+
+        color: rgba(0,0,0,.5)
+
+#### Foreground Colors
+The foreground of an element consists of its text and border (if one is specified).
+
+**color:** 
+- Values: color value (name or numeric) | inherit
+- Default: depends on the browser and user's preferences
+- Applies to: all elements
+- Inherits: yes
+- Examples:
+
+        blockquote{
+            border: 4px dashed;
+            color: #508C19;
+        }
+
+#### Background Colors
+**background-color**
+- Values: color value (name or numeric) | transparent | inherit
+- Default: transparent
+- Applies to: all elements
+- Inherits: no
+- Examples:
+
+        blockquote{
+            border: 4px dashed;
+            color: #508C19;
+            background-color: #B4DBE6;
+        }
+
+- You can change the background color of a whole page by applying the **background-color** property to the **body** element.
+- You can also use it for a marked up term:
+
+        <p>A <dfn class="glossary">baseline</dfn> is the imaginary line upon which characters sit.</p>
+
+        .glossary{
+            color: #7C3306;
+            background-color: #F2F288;
+        }
+
+#### Playing with Opacity
+It is another way of changing the transparency, just like what we did with **RGBa** color format.
+
+**opacity**
+- Values: number (0 to 1)
+- Default: 1
+- Applies to: all elements
+- Inherits: no
+- Examples:
+
+        h1 {color: green; background: white; opacity: 0.25;}
+
+#### Introducing Pseudo-class Selectors
+Have you ever noticed that a link is often one color when you click on it and another color when you go back to that page? That is because, your browser is keeping track of which links have been clicked (or "visited", to use the lingo). The browser keeps track of another states too, such as whether the user's cursor is over an element (**hover state**), whether an element is the first of its type, the first or last child of its parent, and whether a form element has been checked or disabled, just to name a few.
+
+In CSS, you can apply styles to elements in these states using a special kind of selector called a **pseudo-class** selector. It's an odd name, but you can think of it as though elements in a certain state belong to the same class. However, the class name is not in the markup -- it is something the browser keeps track of. So it is kinda like a class, it is **pseudo-class**.
+
+Pseudo-class selectors are indicated by the colon(:) character. They typically go immediately after an element name, for example, **li: first-child**.
+
+##### Link pseudo-classes
+- the most basic *pseudo-class* selectors target links (**a** elements) **based on whether they have been clicked**.
+- link pseudo-classes are a type of **dynamic pseudo-class** because they are applied as the result of the user interacting with the page rather than something in the markup.
+- **:link**, applies a tyle to unclicked (unvisited) links
+- **:visited**, applies a style to links that have already been clicked
+- Of course, you can set colors for both.
+- Examples,
+
+        a:link{
+            color: maroon;
+        }
+
+        a:visited{
+            color:gray;
+        }
+
+##### User action pseudo-classes
+- another type of **dynamic pseudo-classes targets** element states that **result from direct user actions**.
+- **:focus**, applies when the element is selected and ready for input;
+- **:hover**, applies when the mouse pointer is over the element;
+- **:active**, applies when the element (such a link or button) is in the process of being clicked or tapped;
+
+**Focus state**
+- if you ever used a web form, then you should be familiar with how a browser visually emphasizes a form element when you select it. When an element is highlighted and ready for input, it is said to have "focus". The **:focus** selector lets you apply custom styles to elements when they are in the focused state.
+- in this example, when a user selects a text input, it gets a yellow background color to make it stand out from the other form inputs.
+
+        input:focus{background-color: yellow;}
+
+**Hover state**
+- it targets elements while the user's mouse pointer is directly over them. Although you can use the hover state with any element, it is most commonly used with links to change their appearance and give the user visual feedback that an action is possible.
+
+        a:hover{
+            color: maroon;  
+            background-color: #ffd9d9;
+        }
+- it is important to note that there is no hover state on touch screen devices such as smartphones and tablets, so this piece of feedback will be lost.
+
+**Active state**
+- it applies styles to an element while it is in the process of being activated.
+- in the caes of a link, it is the style that is applied while it is being clicked or while a fingertip is in contact with it on a touch screen. This style may be displayed only for an instant, but it can give a subtle indication that something has happened.
+
+        a:active{
+            color: red;
+            background-color: #ffd9d9;
+}
 
