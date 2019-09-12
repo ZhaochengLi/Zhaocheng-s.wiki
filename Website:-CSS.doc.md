@@ -509,3 +509,72 @@ Pseudo-class selectors are indicated by the colon(:) character. They typically g
             background-color: #ffd9d9;
 }
 
+There are also meny other pseudo-class selectors, we will see them later.
+
+#### Pseudo-element Slectors
+There are also four pseudo-elements that act as though they are inserting fictional elements into the document structure for styling. They are indicated by a double colon (::) symbol, but for better backward compatibility, use a single (:) as they are were defined in CSS2.
+
+**First letter and line**
+
+**:first-line**
+- this selector applies a style rule to the first line of the specified element. The only properties you can apply are:
+    - color
+    - font
+    - background
+    - word-spacing
+    - letter-spacing
+    - text-decoration
+    - vertical aligntext-transform
+    - line-height
+- Example
+
+        p:first-line {letter-spacing: 8px;}
+
+**:first-letter**
+- this applies a style rule to the first letter of the specified element. The prperties you can apply are limited to:
+    - color
+    - font
+    - text-decoration
+    - text-transformvertical-align
+    - padding
+    - background
+    - margin
+    - line-height
+    - border
+    - float
+    - letter-spacing
+    - word-spacing
+- Example
+
+        p:first-letter {font-size: 300%; color: orange;}
+
+**Generated content with :before and :after**
+- they are used to insert content before or after a specified element without actually adding the characters to the source document (this is called *generated content* in CSS).
+
+- Examples
+
+        p:before{
+            content: "Once Upon A Time";
+            font-weight: bold;
+            color: purple;
+        }
+
+        p:after{
+            content: "The End";
+            font-weight: bold;
+            color: purple;
+        }
+
+#### Attribute Selectors
+- it targets elements based on their attributes. You can target attribute names or their values, which provides a lot of flexibility for *selecting elements without needing to add a lot of **class** or **id** markup*.
+
+- `element[attribute]`; the **simpe attribute selector** targets elements with a particular attribute **regardless of its value**.
+    - Example: `img[title]{border: 3px solid;}`
+
+- `element[attribute="exact value"]`, the **exact attribute value selector** selects elements with specific value for the attribute. Values are case-sensitive and must be entered correctly in order to be recognized.
+    . Example: `img[title="first grade"] {border: 3px solid;}`
+
+- `element[attribute~="value"]`, the **partial attribute value selector** allows you to specify one part of an attribute value. So the example shows that the images with the tile value "first grade" and "second grade" would be selected.
+    - Example: `img[title~="grade"] {border: 3px solid;}`
+
+- `element[attribute|="value"]`, the **hyphen-separated attribute value selector** targets hyphen-separated values. This selector matches any link that points to a document written in a variation on the English language (**en**), whether the attribute value is **en-us** (American English), **en-in** (Indian English), **en-au-tas** (Australian English), and so on.
