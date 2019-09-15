@@ -578,3 +578,100 @@ There are also four pseudo-elements that act as though they are inserting fictio
     - Example: `img[title~="grade"] {border: 3px solid;}`
 
 - `element[attribute|="value"]`, the **hyphen-separated attribute value selector** targets hyphen-separated values. This selector matches any link that points to a document written in a variation on the English language (**en**), whether the attribute value is **en-us** (American English), **en-in** (Indian English), **en-au-tas** (Australian English), and so on.
+    - Example: `*[hreglang|="en"] {border: 3px solid;}`
+
+- `element[attribute^="first part of the value"]`, the **beginning substring attribute value selector** matches elements whose specified attribute values *start* in the string of characters in the selector. This selector applies the style only to all images that are found in the */images/icons* diretory (<**img src="/images/icons..."**>).
+    - Example: `img[src^="/images/icons"] {border: 3px solid;}`
+
+- `element[attribute$="last part of the value"]`, the **ending substring attribute value selector** matches elements whose specified attribute values *end* in the string of characters in the selector.
+    - Example: `a[href=".pdf"] {border: 3px solid;}`
+
+- `element[attribute*="any part of the value"]`, the **arbitrary substring attribute value selector** looks for the provided text string in any part of the attriibute value specified. This rule selects any image that contains the word "Februray" somewhere in its **title**.
+    - `img[title*="Februray"] {border: 3px solid;}`
+
+#### Background Images
+**background-image**: adding a background image to any element. Its primary job is to provide the location of the image file.
+- Values: **url** (location of image) | none | inherit
+- Default: none
+- Applies to: all elements
+- Inherit: no
+- Examples:
+    
+        body{
+            bockgorund-image: url(star.gif);
+        }
+        blockquote{
+            background-image: url(dot.gif);
+            padding: 2em;
+            border: 4px dashed;
+        }
+- The default behaviour of background image. Ihe image starts in the top lefthand corner and tiles horizontally and vertically until the entire element is filled (although you'll learn how to change that in a moment). Like background colors, by default tiling background images fill the area behind the content area, the extra padding space around the content, and extend to the outer edge of the border (if there is one).
+- If you provide both a **background-color** and a **background-image** to an element, the images will be placed on top of the color. **In fact, it is recommended that you *do* provide a backup color that is similar in hue, in the event the image fails to download.**
+- As usual for the web, keep the file size of backgorund images as small as possible.
+
+**background-position**, it specifies the position of the origin image in the background. You can think of the origin image as the first image that is placed in the background from which tiling image extend.
+- Values: length measurement | percentage | left | center | right | top | bottom | inherit
+- Default: 0% 0% (same as left top)
+- Applies to: all elements
+- Inherits: no
+- **Keyword positioning**. The keyword values (**left, right, top, buttom,** and **center**) position the origin image relative to the edges of element's padding. If you provide only one keyword, the missing keyword is assumed to be center. Thus the `background-position: right` has the same effect as `background-position: right center`.
+
+- **Length measurements**. You can also specify the position by its distance from the top-left corner of the element using pixel measurements. The horizontal measurement always goes first.
+
+        background-position: 200px 50px;
+
+- **Percentage**. It is provided in horizontal/vertical pairs, with `0% 0%` corresponding to the top-left corner and `100% 100%` corresponding to the bottom-right corner. It is important to note that the percentage value applies to both the canvas area and the image itself. For example, the 100% value places the bottom-right corner of the image in the bottom-right of the canvas. As with keywords, if you only provide one percentage, the other is assumed to be 50% (centered).
+
+        background-position: 15% 100%;
+
+- Now we have learn to set the postion of the origin image as background, it will tile (both horizontally and vertically) to fill the background unless we set `background-repeat: no-repeat`. Moreover, setting `background-repeat: repeat-y` will let it repeat vertically only.
+
+#### Like A Rainbow
+A **gradient** is a transition from one color to another, sometimes through  multiple 
+**background-attachment**. When we scroll the page and watch what happens to the background image, as expected, it scrolls along with the document and off the top of the browser window, which is its default behavior. However, you can use `background-attachment` property to **free the background from the content and allow it to stay fixed in one position while the rest of the content scrolls**
+- Values: scroll | fixed | local | inherit
+- Default: scroll
+- Applies to: all elements
+- Inherits: no 
+- Noticing that the **local** value, which was added in CSS3, makes a backgorund image scroll along with the content inside a scrolling element, independent of the browser viewpoint scroll. It is not supported in IE6 throught 8 or Firefoc as of this writing.
+
+**There are more CSS3 background properties to be explored**.
+
+#### The Shorthand Background Property
+##### Multiple Backgrounds
+CSS3 allows muitiple background images to be applied to a single element, and browsers are beginning to support them.
+
+To apply multiple values for `background-image`, put them in a list separated by commas. Additional background-related property values also go in comma-separated lists; the first value listed applies to the first image, the second value to the second and so on.
+
+        body{
+            backgorund-image: url(image1.png), url(image2.png), url(image3.png);
+            background-position: left top, center center, right bottom;
+            background-repeat: no-repeat, no-repeat, no-repeat;
+            ... ...
+        }
+
+#### Like A Rainbow (Gradients)
+A **gradient** is a transition from one color to another, sometimes through multiple colors. CSS3 introduces the ability to specify color gradients using CSS notation alone. Gradients can be applied anywhere an image may be applied: **background-image**, **border-image**, and **list-style-image**. We will focus on **background-image** in this chapter.
+
+**There are two types of gradients**:
+- **Linear gradients** change colors along a line, from one edge of the element to the other.
+    - the notation provides the angle of the line and one or more points along that line where the pure color is positioned (**color stops**).
+    - for the angles, you set in degrees (n **deg**) or using keywords. e.g., `0deg`, `90deg`, `180deg`; `to top`, `to right`, `to bottom`, `to left`;
+    - examples,
+        
+        backgorund-image: linear-gradient(180deg, yellow, green);
+        background-image: linear-gradient(to bottom, yellow, green);
+    - in the next exmaple, the gradient now goes from left to right and includes a third color, orange, which appears 25% of the way across the gradient line. The 0% and 100% positions may be omitted.
+
+        background-image: linear-gradient(90deg, #e2e2e2, orange 25%, #fefefe);
+
+- **Radial gradients** start at a point and spread outward in a circular or elliptical shape.
+    - the notation describes the *shape* (**circle** or **ellipse**; **circle** is default), the position of the center of the gradient (following the same syntax as **background-position**), and a size, specified as a radius length or a keyword that describes the side or corner where the last color should stop (**closesr-side, farthest-side, closest-corner, farthest-corner, cover, contain**).
+    - example
+        
+        background-image: radial-gradient(center, contain yellow green);
+
+#### External Style Sheets
+As we learned before, there are three ways to connect style sheets to a HTML document: **inline** with the **style** attribute, embedded with the **style** element, and as an external *.css* document linked to or imported into the document. In this section, we will go for the third option.
+
+There are two ways to refer to an external style sheet
