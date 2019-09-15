@@ -674,4 +674,37 @@ A **gradient** is a transition from one color to another, sometimes through mult
 #### External Style Sheets
 As we learned before, there are three ways to connect style sheets to a HTML document: **inline** with the **style** attribute, embedded with the **style** element, and as an external *.css* document linked to or imported into the document. In this section, we will go for the third option.
 
-There are two ways to refer to an external style sheet
+There are two ways to refer to an external style sheet: the **link** element and an **@import** rule.
+- it is the best to create a **link** element in the **head** of the document, as shown here
+
+        <head>
+            <title> Title are required</title>
+            <link rel="stylesheet" href="/path/stylesheet.css">
+        </head>
+
+    - with attributes **rel="stylesheet"** defining the linked document's relation to the current document, and **href**="url" defining the location of the *.css* file.
+    - you can include multiple **link** elements to different style sheets and they'll all apply. If there are conflicts, whichever one is listed last will override previous settings, due to the rule order and the cascade.
+
+- the other method for attaching an external style sheet to a document is to import it with an **@import** rule. The **@import** is another type of rule you can add to a style sheet, either in an external *.css* style sheet document, or right in the **style** element
+
+        <head>
+            <style>
+                @import url("/path/stylesheet.css");
+                p {font-face: Verdana;}
+            </style>
+            <title>Titles are required.</title>
+        </head>
+
+    - the **@import** must go in the beginning of the style sheet before any selectors.
+
+- **Modular Style Sheets**, because you can compile information from multiple external style sheets, modular style sheets have become a popular technique for style management. Many developers keep styles they frequently reuse, such as typography treatment, layout rules, or form-related styles, in separated style sheets, then combine them in mix-and-match fashion using **@import** rules. Again, the **@import** rules need to go before rules that use selectors.
+
+        /*Content of clientsite.css*/
+        @import url("type.css") /*basic typography*/
+        @import url("form.css") /*from inputs*/
+        @import url("list-nav.css") /*navigation*/
+        bady {background: orange;} /*site-specific styles*/
+
+        ... more style rules ...
+
+
