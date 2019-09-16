@@ -3,7 +3,7 @@ CSS for Presentation
 ### Overview:
 - [Cascading Style Sheets](#cascading-style-sheets)
 - [Formatting Text (Plus More Selectors)](#formatting-text)
-- [Colors and Backgrounds (Plus Even More Selectors and External Style Sheets)](#colors-and-background)
+- [Colors and Backgrounds (Plus Even More Selectors and External Style Sheets)](#colors-and-backgrounds)
 - [Thinking Inside the Box (Padding, Borders, and Margins)](#thinking-inside-the-box)
 - [Floating and Positioning](#floating-and-positioning)
 - [Page Layout with CSS](#page-layout-with-css)
@@ -367,17 +367,17 @@ Examples:
 <br>
 
 ### Colors and Backgrounds
-- [Specifying Color Values](#)
-- [Foreground Color](#)
-- [Backgorund Color](#)
-- [Playing with Opacity](#)
-- [Introducing ... Pseudo-class Selectors](#)
-- [Pseudo-element Selectors](#)
-- [Attribute Selectors](#)
-- [Background Images](#)
-- [The Shorthand Backgorund Property](#)
-- [Like A Rainbow (Gradients)](#)
-- [External Style Sheets](#)
+- [Specifying Color Values](#specifying-color-values)
+- [Foreground Colors](#foreground-colors)
+- [Backgorund Colors](#background-colors)
+- [Playing with Opacity](#playing-with-opacity)
+- [Introducing ... Pseudo-class Selectors](#introducing-pseudo-class-selectors)
+- [Pseudo-element Selectors](#pseudo-element-selectors)
+- [Attribute Selectors](#attribute-selectors)
+- [Background Images](#background-images)
+- [The Shorthand Backgorund Property](#the-shorthand-background-property)
+- [Like A Rainbow (Gradients)](#like-a-rainbow)
+- [External Style Sheets](#external-style-sheets)
 
 #### Specifying Color Values
 There are two main way to specify colors in style sheets:
@@ -511,7 +511,7 @@ Pseudo-class selectors are indicated by the colon(:) character. They typically g
 
 There are also meny other pseudo-class selectors, we will see them later.
 
-#### Pseudo-element Slectors
+#### Pseudo-element Selectors
 There are also four pseudo-elements that act as though they are inserting fictional elements into the document structure for styling. They are indicated by a double colon (::) symbol, but for better backward compatibility, use a single (:) as they are were defined in CSS2.
 
 **First letter and line**
@@ -706,5 +706,62 @@ There are two ways to refer to an external style sheet: the **link** element and
         bady {background: orange;} /*site-specific styles*/
 
         ... more style rules ...
+
+### Thinking Inside The Box
+- [The Element Box](#the-element-box)
+- [Specifying Box Dimensions](#specifying-box-dimensions)
+- [Padding](#padding)
+- [Borders](#borders)
+- [Margins](#margins)
+- [Assigning Display Roles](#assigning-display-roles)
+- [Adding Drop Shadows to Boxes](#adding-drop-shadows-to-boxes)
+
+#### The Element Box
+Every element in a document, both block-level and inline, generates a rectangular **element box**.
+
+        -----------------------------outer edge-------------------------------
+        - Margin Area                                                        -
+        -     ---------------------Border (optional)--------------------------
+        -     - Padding Area (optional)                                      -
+        -     -    ------------------inner edge-------------------------------
+        -     -    - Content Area                                            -
+        -     -    -----------------------------------------------------------
+        ----------------------------------------------------------------------
+
+- **Content Area**. It is the core of the element box. The content area is indicated by text in a white box.
+- **Inner edges** of the element box are the edges of content area. In real pages, the edge of the content area would be invisible.
+- **Padding** is the area held between the content area and an optional border. Padding is optional.
+- **Border** is a line (or stylized line) that surrounds the element and its padding. Borders are also optional.
+- **Margin** is an optional amount of space added on the outside of the border. In real pages, margins are always transparent, allowing the bcakground of the parent element to show through.
+- **Outer edge** of the margin area make up the outer edges of the element box. This is the total area the element takes up on the edge, and it indicates the width of the content area plus the total amount of padding, border, and margins applied to the element. In real pages, the edge of the margin is invisible.
+
+#### Specifying Box Dimensions
+By default, the width and height of a block element is calculated automatically by the browser. It will be as wide as the browser window or other containing block element, and as tall as necessary to fit the content. However, you can use the **width** and **height** properties to make the content area of an element a specific width or height.
+
+Unfortunately, setting box dimensions is not as simple as just dropping those properties in your style sheet. **You have to know exactly which part of the element box you are sizing**.
+
+**box-size**
+- Values: content-box | border-box
+- Default: content-box
+- Applies to: all elements
+- Inherits: no
+
+**width**
+- Values: length measurement | percentage | auto | inherit
+- Default: auto
+- Applies to: block-level elements and replaced inline elements (such as images)
+- Inherits: no
+
+**height**
+- Values: length measurement | percentage | auto | inherit
+- Default: auto
+- Applies to: block-level elements and replaced inline elements (such as images)
+- Inherits: no
+
+##### Sizing the content box (default)
+By default (that is, if you do not include a **box-sizing** rule in your styles), the **width** and **height** properties are applied to the content box. This is the way all current browsers interpret width and height values, but you can explicitly specify this behavior by setting **box-sizing: content-box**.
+
+
+
 
 
