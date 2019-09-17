@@ -735,6 +735,9 @@ Every element in a document, both block-level and inline, generates a rectangula
 - **Margin** is an optional amount of space added on the outside of the border. In real pages, margins are always transparent, allowing the bcakground of the parent element to show through.
 - **Outer edge** of the margin area make up the outer edges of the element box. This is the total area the element takes up on the edge, and it indicates the width of the content area plus the total amount of padding, border, and margins applied to the element. In real pages, the edge of the margin is invisible.
 
+**Padding vs. Margin**:
+> Padding goes around all four sides of the content and you can target and change the padding for each side with CSS. Margin is the space between the border and next element. The space outside the border between it and the other elements is the margin.
+
 #### Specifying Box Dimensions
 By default, the width and height of a block element is calculated automatically by the browser. It will be as wide as the browser window or other containing block element, and as tall as necessary to fit the content. However, you can use the **width** and **height** properties to make the content area of an element a specific width or height.
 
@@ -761,7 +764,33 @@ Unfortunately, setting box dimensions is not as simple as just dropping those pr
 ##### Sizing the content box (default)
 By default (that is, if you do not include a **box-sizing** rule in your styles), the **width** and **height** properties are applied to the content box. This is the way all current browsers interpret width and height values, but you can explicitly specify this behavior by setting **box-sizing: content-box**.
 
+        p{
+            background: #c2f670;
+            width: 500px;
+            height: 150px;
+            padding: 20px;
+            border: 2px solid gray;
+            margin: 20px;
+        }  
+        // notice that the width of the visible element box ends up being 544 pixels. When you throw in 40 pixels of margin, the width of the entire element box is 584 pixels.
 
+Knowing the resulting size of your elements is critical to getting layouts to behave predictably.
 
+##### The border-box model
+Since it is not the default browser behavior, you'll need to explicitly set **border-sizing: border-box** in the style sheet.
 
+        p{
+            ...
+            box-sizing: border-box;
+            width: 500px;
+            height: 150px;
+            ...
+        }
 
+##### Specifying height
+In general practice, it is less common to specify the height of elements. It is more common in keeping with the nature of the medium to allow the height to be calculated automatically, allowing the element box to change based on the font size, user settings, or other factors. If you do specify a height for an element containing text, be sure to also consider what happens should the content not fit.
+
+##### Handling overflow
+When an element is set to a size that is too small for its content, it is possible to specify what to do with the content that does not fit, using the **overflow** property.
+
+**overflow**
