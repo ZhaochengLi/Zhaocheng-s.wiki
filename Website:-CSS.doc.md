@@ -794,3 +794,14 @@ In general practice, it is less common to specify the height of elements. It is 
 When an element is set to a size that is too small for its content, it is possible to specify what to do with the content that does not fit, using the **overflow** property.
 
 **overflow**
+- Values: visible | hidden | scroll | auto | inherit
+- Default: visible
+- Applies to: block-level elements and replaced inline elements (such as images)
+- Inherits: no
+- `visible`: it allows the content to hangout over the element box so that it all can be seen
+- `hidden`: it makes the content that does not fit getting clipped off and does not appear beyond the edges of the elements' content area
+- `scroll`, it is added to the element box to let users scroll through the content. Be aware that when you set the value to `scroll`, the scrollbars will always be there, even if the content fits in the specified height just fine.
+- `auto`, it allows the browser to decide how to handle overflow. In most cases, scrollbars are added only when the content does not fit and they are needed.
+
+#### Padding
+**Padding** is the space between the content area anf the border (or the place the border would be if one)
