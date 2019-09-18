@@ -214,4 +214,24 @@ Although a bit complex at first glance, this approach allows us to keep our logi
         // or also
         window.addEventListener("click", function(e){// do sth.});
 
+### Using JavaScript
+We will take a look at some ways that we can put JS to use in modern web design. We will explore DOM scripting, which allows us to manipulate the elements, attributes, and text on a page. You will also learn about "polyfills", which provide older browsers with modern features and normalize functionality. Some JS libraries will also be introduced to make developers' lives easier with collections of polyfills and shortcuts for common tasks.
+
+- [Meet the DOM](#meet-the-dom)
+- [Polyflls](#polyfills)
+- [JavaScript Libraries](#javascript-libraries)
+
+#### Meet the DOM
+The **Document Object Model (DOM for short)** gives us a way to access and manipulate the content of a document. We commonly use it for HTML, but it worked with any XML language as well.
+
+The DOM is a programming interface (an API) for HTML and XML pages. It provides a structured map of the document, as well as a set of methods to interface with the elements contained therein. Effectively, it translates our markup into a format that JS (and other languages) can understand. Basically, the DOM serves as a map to all the elements on a page. We can use it to find elements by their names or attributes, then add, modify, or delete elements and their content.
+
+Without the DOM, JS wouldn't have any sense of a document's contents --- and by that, I mean the entirety of the document's contents. Everything from the page's **doctype** to each individual letter in the text can be accessed via the DOM and manipulated with JS.
+
+
+
+
+
+
+
 
