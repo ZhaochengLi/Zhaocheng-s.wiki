@@ -852,6 +852,52 @@ A border is simply a line drawn around the content area and its (optinoal) paddi
 - Applies to: all elements
 - Inherits: no
 
+##### Border color
+
+**border-top-color, border-right-color, border-bottom-color, border-left-color**
+- Values: color name or RGB value | transparent | inherit
+- Default: the value of the color property for the element
+- Applies to: all elements
+- Inherits: no
+
+**border-color**
+- Values: color name or RGB value | transparent | inherit
+- Default: the value of the color property for the element
+- Applies to: all elements
+- Inherits: no
+
+##### Combining style, width, and color
+**border-top, border-right, border-bottom, border-left**
+- Values: border-style border-width border-color | inherit
+- Default: defaults for each property
+- Applies to: all elements
+- Inherits: no
+
+**border**
+- Values: border-style border-width border-color | inherit
+- Default: defaults for each property
+- Applies to: all elements
+- Inherits: no
+
+##### Rounded corners with border-radius
+Boxes with rounded corners have become a trendy style element over recent years.
+
+**border-top-left-radius, border-top-right-radius, border-bottom-right-radius, border-bottom-left-radius**
+- Values: length measurement | inherit
+- Default: 0
+- Applies to: all elements
+- Inherits: no
+
+**border-radius**
+- Values: 1, 2, 3, or 4 length percentage values
+- Default: 0
+- Applies to: all elements
+- Inherits: no
+
+
+
+
+
 
 
 
