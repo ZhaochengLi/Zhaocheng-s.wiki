@@ -894,6 +894,35 @@ Boxes with rounded corners have become a trendy style element over recent years.
 - Applies to: all elements
 - Inherits: no
 
+**Elliptical corners**: so far, the corners we've made are sections of perfect circles, but you can make a corner alliptical by specifying two values: the first for the horizontal radius and the second for the vertical radius.
+
+        border-top-right-radius: 100px 50px;
+
+If you want to use the shorthand property, the horizontal and vertical radii get separated by a slash (otherwise, they'd be confused for different corner values). The following example sets the horizontal radius on all corners to 60px and the vertical radius to 40px:
+
+        border-radius: 60px / 40px;
+
+If you really want to see something really nutty, take a look at a **border-radius** shorthand property that specifies a different ellipse for each of the four corners. All of the horizontal values are lined up on the left of the slash in *clockwise order* (top-left, top-right, bottom-right, bottom-left).
+
+        border-radius: 36px 40px 60px 20px / 12px 10px 30px 36px;
+
+##### Picture-perfect borders
+We'll look at using the image of your choice. This property eliminates the need to cut up separate image files and add a bunch of useless markup to contain them.
+
+**border-image**: (we will not talk about it more, since it is rarely used right now)
+- Values: border-image-source border-image-slice border-image-width border-image-outset border-image-repeat
+- Default: defaults for each property
+- Applies to: all elements except elements where `border-collapse` is `collapse`
+- Inherits: no
+
+
+
+
+
+
+
+
+
 
 
 
