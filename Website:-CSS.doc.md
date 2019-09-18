@@ -804,4 +804,59 @@ When an element is set to a size that is too small for its content, it is possib
 - `auto`, it allows the browser to decide how to handle overflow. In most cases, scrollbars are added only when the content does not fit and they are needed.
 
 #### Padding
-**Padding** is the space between the content area anf the border (or the place the border would be if one)
+**Padding** is the space between the content area anf the border (or the place the border would be if one isn't specified). This is helpful to add padding to elements when using a background color or a border. It gives the content a little breathing room, and prevents the border or edge of the background from bumping right up against the text.
+
+**padding-top, padding-right, padding-bottom, padding-left**
+- Values: length measurement | percentage | inherit
+- Default: 0
+- Applies to: all elements except table-row, table-row group, table-header-group, table-footer-group, table-column, and table-column-group
+- Inherits: no
+
+**padding**
+- Values: length measurement | percentage | inherit
+- Default: 0 
+- Applies to: all elements
+- Inherits: no
+- if providing 4 padding values, they should be in the order: `padding: top, right, bottom, left`;
+- if providing 3 values, the order is: `top right/left bottom;`
+- if providing 2 values, the order is: `top/bottom, right/left;`
+- if providing 1 value, it applies to all.
+
+#### Borders
+A border is simply a line drawn around the content area and its (optinoal) padding.
+
+##### Border style
+**border-top-style, border-right-style, border-bottom-style, border-left-style**
+- Values: none | dotted | dashed | solid | double | groove | ridge | inset | outset | inherit
+- Default: none
+- Applies to: all elements
+- Inherits: no
+
+**border-style**
+- Values: none | dotted | dashed | solid | double | groove | ridge | inset | outset | inherit
+- Default: none 
+- Applies to: all elements
+- Inherits: no
+- the way of using it is the same as above.
+
+##### Border width (thickness)
+**border-top-width, border-right-width, border-bottom-width, border-left-width**
+- Values: length units | thin | medium | thick | inherit
+- Default: medium
+- Applies to: all elements
+- Inherits: no
+
+**border-width**
+- Values: length units | thin | medium | thick | inherit
+- Default: medium
+- Applies to: all elements
+- Inherits: no
+
+
+
+
+
+
+
+
+
