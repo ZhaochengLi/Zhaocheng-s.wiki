@@ -50,6 +50,7 @@ HTML: Hypertext Markup Language
     - Add an image using **img** element. 
 
             <img src="bird.jpg" alt="bird photo">
+
 <hr>
 
 ### Marking Up Text
@@ -396,6 +397,8 @@ HTML: Hypertext Markup Language
 
         <a href="tel:+18005551212">Call us free at (800) 555-1212</a>
 
+<hr>
+
 ### Adding Images
 Image files need to be named with the proper suffixes - ***.gif, .jpg (or .jpeg) and .png, respectively - in order to be recognized by the browser.*** If you have a source image that is in another popular format, such as TIFF, BMP, or EPS, you'll need to convert it to a web format before you can add it to the page. If for some reason, you must keep your graphic file in its original format, you can make it available as an **external image** by making a link directly to the image file.
 
@@ -423,6 +426,8 @@ the **iframe** element lets you to embed a separated HTML document or other reso
         <iframe src="list.html" width="400" height="250">
         Your browser does not support inline frames.Read the <a href="list. html">list</a>.
         </iframe>
+
+<hr>
 
 ### Table Markup
 - [Advanced Table Elements](#advanced-table-elements)
@@ -567,6 +572,8 @@ We use **caption** element to give a table a title or brief description that dis
     ... other cells
     <td headers="diameter">.38</td>
     ... many other cells
+
+<hr>
 
 ### Forms
 It did not take long for the web to shift from a network of pages to read to a place where you went to get things done -- making purchases, booking plane tickets, signing petitions, searching a site, posting a tweet... . **All of these interactions are handled by forms**.
