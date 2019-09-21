@@ -1,6 +1,6 @@
 HTML: Hypertext Markup Language
 ===
-### Overview:
+## Overview:
 - [Creating a Simple Page (HTML Overview)](#creating-a-simple-page)
 - [Marking Up Text](#marking-up-text)
 - [Adding Links](#adding-links)
@@ -8,7 +8,7 @@ HTML: Hypertext Markup Language
 - [Table Markup](#table-markup)
 - [Forms](#forms)
 
-### Creating a Simple Page
+## Creating a Simple Page
 
 1. How to write comments? Try using:
 
@@ -53,7 +53,7 @@ HTML: Hypertext Markup Language
 
 <hr>
 
-### Marking Up Text
+## Marking Up Text
 
 1. **Paragraphs**
 
@@ -338,7 +338,7 @@ HTML: Hypertext Markup Language
 
 <hr>
 
-### Adding Links
+## Adding Links
     <a>...</a> // Anchor element (hypertext link)
     // Examples, use href to provide URL link of the target page   
     <a href="http://www.oreilly.com">Go to the O'Reilly Media site</a>
@@ -399,7 +399,7 @@ HTML: Hypertext Markup Language
 
 <hr>
 
-### Adding Images
+## Adding Images
 Image files need to be named with the proper suffixes - ***.gif, .jpg (or .jpeg) and .png, respectively - in order to be recognized by the browser.*** If you have a source image that is in another popular format, such as TIFF, BMP, or EPS, you'll need to convert it to a web format before you can add it to the page. If for some reason, you must keep your graphic file in its original format, you can make it available as an **external image** by making a link directly to the image file.
 
         <a href="architecture.eps">Get the drawing</a>
@@ -429,7 +429,7 @@ the **iframe** element lets you to embed a separated HTML document or other reso
 
 <hr>
 
-### Table Markup
+## Table Markup
 - [Advanced Table Elements](#advanced-table-elements)
 - [Spanning Cells](#spanning-cells)
 - [Table Accessibility](#table-accessibility)
@@ -575,7 +575,7 @@ We use **caption** element to give a table a title or brief description that dis
 
 <hr>
 
-### Forms
+## Forms
 It did not take long for the web to shift from a network of pages to read to a place where you went to get things done -- making purchases, booking plane tickets, signing petitions, searching a site, posting a tweet... . **All of these interactions are handled by forms**.
 
 - [How Forms Work](#how-forms-work)
