@@ -1,6 +1,6 @@
 CSS for Presentation
 ===
-### Overview:
+## Overview:
 - [Cascading Style Sheets](#cascading-style-sheets)
 - [Formatting Text (Plus More Selectors)](#formatting-text)
 - [Colors and Backgrounds (Plus Even More Selectors and External Style Sheets)](#colors-and-backgrounds)
@@ -10,7 +10,7 @@ CSS for Presentation
 - [Transitions, Transforms, and Animation](#transitions-transforms-and-animation)
 - [CSS Techniques](#css-techniques)
 
-### Cascading Style Sheets
+## Cascading Style Sheets
 Cascading Style Sheets (CSS) is the W3C standard for defining the presentation of documents written in HTML, and in fact, any XML language. Presentation, again, refers to the way the document is displayed or delivered to the user, whether on a computer screen, a cell phone display, printed on paper, or read aloud by a screen reader.
 
 - [How It Works](#how-it-works)
@@ -84,7 +84,7 @@ Cascading Style Sheets (CSS) is the W3C standard for defining the presentation o
 
         h1, h2, p, em, img {border: 1px solid blue;}
 
-### Formatting Text
+## Formatting Text
 - [The Font Properties](#the-font-properties)
 - [Changing Text Color](#changing-text-color)
 - [A Few More Selector Types](#a-few-more-selector-types)
@@ -366,7 +366,7 @@ Examples:
 
 <br>
 
-### Colors and Backgrounds
+## Colors and Backgrounds
 - [Specifying Color Values](#specifying-color-values)
 - [Foreground Colors](#foreground-colors)
 - [Backgorund Colors](#background-colors)
@@ -707,7 +707,7 @@ There are two ways to refer to an external style sheet: the **link** element and
 
         ... more style rules ...
 
-### Thinking Inside The Box
+## Thinking Inside The Box
 - [The Element Box](#the-element-box)
 - [Specifying Box Dimensions](#specifying-box-dimensions)
 - [Padding](#padding)
