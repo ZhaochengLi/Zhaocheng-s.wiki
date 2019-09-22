@@ -981,6 +981,8 @@ The value of the **box-shadow** property should seem familiar after working with
         // you can make the shadow render inside the edges of the visible element box by adding the inset keyword to the rule. This makes it look like the element is pressed into the screen.
         box-shadow: inset 6px 6px 5px #666
 
+<hr>
+
 ## Floating And Positioning
 - [Normal Flow](#normal-flow)
 - [floating](#floating)
@@ -1008,6 +1010,59 @@ In this chapter we will be paying attention to whether elements are in the flow 
 - Applies to: all elements
 - Inherit: no
 
+We will demostrate this by applying the property on the **img** element. We can float the image to the right. This is shows how the paragraph and the contained image are rendered by default(top) and how it looks when the float property is applied(bottom).
+
+        // the markup
+        <p><img src="crown.gif" alt="">They went down, down, ...</p>
+
+        // the style sheets
+        img {
+           float: right;
+           margin: 10px;
+        }
+
+In this way, we've gotten rid of a lot of wasted space on the page, but now the text is bumping right up against the image. Moreover, by adding a margin, we can add some space between the image element and the surrounding text.
+
+Through steps above, we can see some behaviors of floated elements.
+- A floated element is like an island in a stream. First and foremost, you can see that the image is removed from its position in the normal flow yet continues to influence the surrounding content. The subsequent paragraph text reflows to make room for the floated **img** element. **One popular analogy compares floats to islands in a stream --- they are not in the flow, but the stram has to flow around them**.
+- Floats stay in the content area of the containing element. The floated image is placed within the content area (the inner edges) of the paragraph that contains it. It does not extend into the padding area of the paragraph.
+- Margins are maintained. Margins are held on all sides of the floated area. In other words, the entire element box, from outer edge to outer edge, is floated.
+
+##### Floating inline and block elements
+- For the inline text element
+   
+        // for inline text element, the markup
+        <p><span class="disclaimer"> Disclaimer: the existence of silver, gold, and diamond trees is not confirmed.</span> They went down, down, down, till at last they came to a passage..</p>
+        
+        // the style sheet
+        span.disclaimer {
+            float: right;
+            margin: 10px;
+            width: 200px;
+            ... ... ...
+        }
+
+    - **Always provide a width for floated text elements**. It is necessary to specify a width for floated text elements because without one, the content area of the box expands to its widest possible width (or, on some browsers, it may collapse to its narrowest possible width). Images have an inherent width, so we did not need to specify a width in the previous example (although we certainly could have).
+    - **Floated inline elements behave as block elements**. Notice that the margin is held on all four sides of the floated **span** text, even though top and bottom margins are usually not rendered on inline elements. **This is because all floated elements bahave like block elements**. Once you float an inline element, it follows the display rules for block-level elements, and margins are rendered on all four sides.
+    - **Margins on floated elements do NOT collapse**. In the normal flow, abutting top and bottom margins collapse(overlap), but for floated elements, the margins are maintained on all sides as specified.
+
+- For floating block elements, for example, a whole paragraph element is floated to the left.
+
+        // the markup
+        <p>Once upon a time...</p>
+        <p id="float">As he had a white skin, blue eyes, ...</p>
+        <p>The fact was he thought then very ugly...</p>
+
+        // the style sheet
+        p#float {
+            float: left;
+            width: 200px;
+            ... ...
+        }
+    - You must provide a **width** for floated block elements. If you don't, the width of the floated block will be set to **auto**, which fills the available width of the browser window or other containing element. There's not much sense of having a full-width floated box, because the idea is to wrap text next to the float, not start below it.
+    - Elements do not float higher than their reference in the source. A floated block will float to the left or right relative to where it occurs in the source, allowing the following elements in the flow to wrap around it. It will stay below any block elements that precede it in the flow (in effect, it is "blocked" by them). That means you can't float an element up to the top corner of a page, even if its nearest ancestor is the **body** element. If you want a floated element to start at the top of the page, it must appear first in the document source.
+
+##### Clearing floated elements
 
 
 
