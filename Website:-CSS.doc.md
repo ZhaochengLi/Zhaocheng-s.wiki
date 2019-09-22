@@ -915,10 +915,98 @@ We'll look at using the image of your choice. This property eliminates the need 
 - Applies to: all elements except elements where `border-collapse` is `collapse`
 - Inherits: no
 
+#### Margins: an optional amount of space that you can add on the outside of the border.
+**Margins keep elements from bumping into one another or the edge of the browser window.** You can even use margins to make space for another column of content.
 
+Adding a margin to the **body** element adds space between the page content and the edges of the browser window.
 
+**margin-top, margin-right, margin-bottom, margin-left**
+- Values: length measurement | percentage | auto | inherit
+- Default: auto
+- Applies to: all elements
+- Inherits: no
 
+**margin**
+- Values: length measurement | percentage | auto | inherit
+- Default: auto
+- Applies to: all elements except elements with table display types other than table-caption, table, and inline-table
+- Inherits: no
 
+It works the same way as the **padding** properties, including shorthands.
+
+##### Margin behaviors
+- **Collapsing margins**. It is the top and bottom margins of neighboring elements **collapse**. This means that insead of accumulating, adjacent margins overlap, and only the largest value will be used.
+    - for example, given two paragraphs, if the top element has a bottom margin of 4 ems, and the following element has a top margin of 2 ems, the resulting margin space between elements DOES NOT add up to 6 ems. It will be 4 ems, the largest specified value.
+
+- **Margins on inline elements**. You can apply top and bottom margins to inline text elements, but it won't add vertical space above and below the elementm and the height of the inline will not change. However, if you apply left and right margins to inline text elements, margin space will be held clear before and after the text in the flow of the element, even if that element breaks over several lines. Just to keep thing interesting, margins on replaced elements, such as images, do reder on *all sides*, and therefore do affect the height of the line.
+
+- **Negative margins**. It worth noting that it is possible to specify negative values for margins. When you apply a negative margins, the content, padding, and border are moved in the opposite direction that would have resulted from a positive margin value.
+
+#### Assigning Display Roles
+**diaplay**: It allows authors to specify how elements should behave in layouts.
+- Values: inline | block | list-item | inline-block | table | inline-table | table-row-group | table-header-group | table-footer-group | table-row | table-column-group | table-column | table-cell | table-caption | non e | run-in | compact | ruby | ruby-base | ruby-text | ruby-base-container | ruby-text-container
+- Default: inline
+- Applies to: all elements
+- Inherits: yes
+
+This property defines the type of element box an element generates in the layout. In addtion to the familiar **inline** and **block** diaplay roles, you can also make elements diaplay as list items or the various parts of a table. As you can see, there are a lot of roles.
+
+**There are quite common practices. For example, it is common to make **li** elements display as inline elements to turn a list into a horizontal bar, we may also make an otherwise inline **a**(anchor) element display as a block in orther to give it a specific width and height.**
+
+        ul.navigation li {display: inline;}
+        ul.navigation li a {display: block;}
+
+Another useful value for display is **none**, which removes the content from the normal flow entirely. Unlike **visibility: hidden**, which just makes the element invisible but holds the space it would have occupied blank, **display: none** removes the content, and the space it would have occupied is closed up. 
+
+One popular use of **display: none** is to prevent certain content in the cource document from displaying in specific area, such as when the page is printed or displayed on devices with small screens. For example, you could have a paragraph that appears when the document is printed, but it is not part of the page when it is displayed on a computer screen.
+
+#### Adding Drop Shadows to Boxes
+**box-shadow**
+- Value: "horizontal offset" "vertical offset" "blur distance" "spread distance" color inset | none
+- Default: none
+- Applies to: all elements
+- Inherits: no
+
+The value of the **box-shadow** property should seem familiar after working with **text-shadow**: specify the horizontal and vertical offset distance, the amount the shadow should blur, and a color.
+
+        //it adds a simple box shadow, 6 pixels to the right and 6 pixels down, without blur or spread
+        box-shadow: 6px 6px #666 
+
+        // adds a blur value of 5 pixels
+        box-shadow: 6px 6px 5px #666 
+
+        // shows the effect of a 10-pixel spread value
+        box-shadow: 6px 6px 5px 10px #666
+
+        // you can make the shadow render inside the edges of the visible element box by adding the inset keyword to the rule. This makes it look like the element is pressed into the screen.
+        box-shadow: inset 6px 6px 5px #666
+
+## Floating And Positioning
+- [Normal Flow](#normal-flow)
+- [floating](#floating)
+- [Positioning Basics](#positioning-basics)
+- [Relative Positioning](#relative-positioning)
+- [Absolute Positioning](#absolute-positioning)
+- [Fixed Positioning](#fixed-positioning)
+
+In this chapter, we will look at floating and positioning, the CSS methods for breaking out of the normal flow and arranging elements on the page. **Floating** an element moves it to the left or right, and allows the following text to wrap around it. **Positioning** is a way to specify the location of an element anywhere on the page with pixel precision.
+
+#### Normal Flow
+In the CSS layout model, text elements are laid out from top to bottom in the order in which they appear in the source, and from left to right (in left-to-right reading languages). Block elements stack up on top of one another and fill the available width of the browser window or other containing element. Inline elements and text characters line up next to one another to fill the block elements.
+
+When the window or containing element is resized, the block elements expand or contract to the new width, and the inline content reflows to fit.
+
+Objects in the normal flow affect the layout of the objects around them. This is the behavior you've come to expect in web page --- elements do not overlap or bunch up. They make room for one another.
+
+In this chapter we will be paying attention to whether elements are in the flow or removed from the flow. **Floating and positioning change the relationship of elements to the normal flow in different ways**.
+
+#### Floating
+**float**: it moves the an element as far as possible to the left ot right, allowing the following content to wrap around it. It is alfen used to create multicolumn layouts, navigation toolbars from lists, and table-like alignment without tables.
+
+- Values: left | right | none | inherit
+- Default: none
+- Applies to: all elements
+- Inherit: no
 
 
 
