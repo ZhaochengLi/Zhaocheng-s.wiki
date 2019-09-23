@@ -626,6 +626,17 @@ There are also four pseudo-elements that act as though they are inserting fictio
 
 - Now we have learn to set the postion of the origin image as background, it will tile (both horizontally and vertically) to fill the background unless we set `background-repeat: no-repeat`. Moreover, setting `background-repeat: repeat-y` will let it repeat vertically only.
 
+`background-size`, it specifies the size of backgorund image.
+- Values: auto | contain | cover | length | percentage | inherit
+- Defaults: auto
+- Applies to: all elements
+- Inherits: no
+- If it shows two values, the first is horizontal size, the second is the vertical size.
+    - `auto`, the background image will retain the original size.
+    - `cover`, it will resize the background image to make sure the element is fully covered.
+    - `contain`, it will resize the background image to make sure it retains fully visible.
+    - in pixels or percentages.
+
 #### Like A Rainbow
 A **gradient** is a transition from one color to another, sometimes through  multiple 
 **background-attachment**. When we scroll the page and watch what happens to the background image, as expected, it scrolls along with the document and off the top of the browser window, which is its default behavior. However, you can use `background-attachment` property to **free the background from the content and allow it to stay fixed in one position while the rest of the content scrolls**
