@@ -78,7 +78,7 @@ Cascading Style Sheets (CSS) is the W3C standard for defining the presentation o
         </style>
         /* in this scenario, the paragraph will be blue. */
 
-- **The box model**, it is the cornerstone of the CSS visual formatting system. The easiest way to think of the box model is that browsers see every element on the page (both block and inline) as being contained in a little rectangular box. You can apply properties such as borders, margins, padding and backgrounds to these boxes, and even reposition them on the page.
+- **The box model**, it is the cornerstone of the CSS visual formatting system. **The easiest way to think of the box model is that browsers see every element on the page (both block and inline) as being contained in a little rectangular box. You can apply properties such as borders, margins, padding and backgrounds to these boxes, and even reposition them on the page**.
 
 - **Grouped selectors**, if you ever need to apply the same property to a number of elements, you can group the selectors into one rule by separating them with commas.
 
@@ -97,14 +97,15 @@ Cascading Style Sheets (CSS) is the W3C standard for defining the presentation o
 
 #### The Font Properties
 At a glance, the font-related properties:
-- **font-family**
-- **font-size**
-- **font-weight**
-- **font-style**
-- **font-variant**
-- font
+- [`font-family`](#font-family)
+- [`font-size`](#font-size)
+- [`font-weight`](#font-weight)
+- [`font-style`](#font-style)
+- [`font-variant`](#font-style)
+- [`font`](#font)
 
-##### font-family: to specify a font or list of fonts (known as a font stack)
+##### `font-family`**
+It is used to specify a font or list of fonts (known as a font stack).
 - Value: one or more font or generic font family names, separated by commas / inherit
 - Default: depends on the browser
 - Applies to: all elements
@@ -128,7 +129,8 @@ At a glance, the font-related properties:
 
         Monospace: "Andale Mono WT", "Andale Mono", "Lucida Console", "Liberation Mono", "Courier New", Courier, Monospace;
 
-##### font-size: to specify the size of the text
+##### `font-size` 
+It is used to specify the size of the text.
 - Value: length unit / pertentage / xx-small / x-small / small / medium / large / x-large / xx-large / smaller / larger / inherit
 - Default: medium
 - Applies to: all elements
@@ -157,7 +159,7 @@ At a glance, the font-related properties:
 
 **Keywords**, they are predefined absolute keywords: xx-large, x-large, large, medium, small, x-small, xx-small. The keywords *do not correspond to particular measurements, but rather are scaled consistently in relation to one another*. *medium* is set as default in current browser. The relative keywords, *larger* and *smaller*, are used to shift the size of text relative to the size of the parent element text. The exact amount of the size change is determined by each browser and is out of control.
 
-##### font-weight:
+##### `font-weight`
 - Value: normal / bold / bolder / lighter / 100 / 200 / 300 / ... / 900 / inherit
 - Default: normal
 - Applies to: all elements
@@ -166,7 +168,7 @@ At a glance, the font-related properties:
 
         dt {font-weight: bold;}
 
-##### font-style: 
+##### `font-style` 
 - Value: normal / italic / oblique / inherit
 - Default: normal 
 - Applies to: all elements
@@ -175,13 +177,15 @@ At a glance, the font-related properties:
   
         strong {font-style: italic;}
 
-##### font-variant: this is a separate font design that uses **small uppercase-type letters in place of lowercase letter designs**
+##### `font-variant`
+This is a separate font design that uses **small uppercase-type letters in place of lowercase letter designs**.
 - Value: normal / small-caps / inherit
 - Default: normal
 - Applies to: all elements
 - Inherits: yes
 
-##### font: the shortcut
+##### `font`
+This is a shortcut.
 - Value: *font-style font-weight font-variant font-size/line-height font-family* / inherit
 - Default: depends on default value for each proprty listed
 - Applies to: all elements
@@ -192,7 +196,7 @@ At a glance, the font-related properties:
 
 #### Changing Text Colors
 
-##### color:
+##### `color`:
 - Value: color value (name or numeric)
 - Default: depends on the browser and user's preferences
 - Applies to: all elements
@@ -750,23 +754,28 @@ Every element in a document, both block-level and inline, generates a rectangula
 > Padding goes around all four sides of the content and you can target and change the padding for each side with CSS. Margin is the space between the border and next element. The space outside the border between it and the other elements is the margin.
 
 #### Specifying Box Dimensions
+- [`box-size`](#box-size)
+- [`width`](#width)
+- [`height`](#height)
+- [`overflow`](#overflow)
+
 By default, the width and height of a block element is calculated automatically by the browser. It will be as wide as the browser window or other containing block element, and as tall as necessary to fit the content. However, you can use the **width** and **height** properties to make the content area of an element a specific width or height.
 
 Unfortunately, setting box dimensions is not as simple as just dropping those properties in your style sheet. **You have to know exactly which part of the element box you are sizing**.
 
-**box-size**
+##### `box-size`
 - Values: content-box | border-box
 - Default: content-box
 - Applies to: all elements
 - Inherits: no
 
-**width**
+##### `width`
 - Values: length measurement | percentage | auto | inherit
 - Default: auto
 - Applies to: block-level elements and replaced inline elements (such as images)
 - Inherits: no
 
-**height**
+##### `height`
 - Values: length measurement | percentage | auto | inherit
 - Default: auto
 - Applies to: block-level elements and replaced inline elements (such as images)
@@ -788,7 +797,7 @@ By default (that is, if you do not include a **box-sizing** rule in your styles)
 Knowing the resulting size of your elements is critical to getting layouts to behave predictably.
 
 ##### The border-box model
-Since it is not the default browser behavior, you'll need to explicitly set **border-sizing: border-box** in the style sheet.
+Since it is not the default browser behavior, you'll need to explicitly set `border-sizing: border-box` in the style sheet.
 
         p{
             ...
@@ -804,7 +813,7 @@ In general practice, it is less common to specify the height of elements. It is 
 ##### Handling overflow
 When an element is set to a size that is too small for its content, it is possible to specify what to do with the content that does not fit, using the **overflow** property.
 
-**overflow**
+##### `overflow`
 - Values: visible | hidden | scroll | auto | inherit
 - Default: visible
 - Applies to: block-level elements and replaced inline elements (such as images)
