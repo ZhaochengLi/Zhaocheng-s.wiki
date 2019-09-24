@@ -143,19 +143,21 @@ It is used to specify the size of the text.
 
 **CSS Units of Measurement**, ther are two categories:
 - Realtive units: they are based on the size of something else, such as the default text size or the size of the parent element.
-    - **px**, pixel, considered relative in CSS2.1 because it varies with display resolution.
-    - **em**, a unit of measurement equal to the current font size.
-    - **ex**, x-height, approximately the height of a lowercase "x" in the font.
+    - `px`, pixel, considered relative in CSS2.1 because it varies with display resolution.
+    - `em`, a unit of measurement equal to the current font size.
+    - `ex`, x-height, approximately the height of a lowercase "x" in the font.
 
 - Absolute units: **it should be avoided for web page style sheets because they are not relavant on computer screens. However, if you are creating a style sheet to be used when the document is printed**, they may be just the ticket.
-    - **px**, pixel, predefined as an asolute measurement equal to 1/96 of an inch in CSS3.
-    - **pt**, points (1/72 inch)
-    - **pc**, picas, 1 picas = 12 points = 1/6 inch
-    - **mm**, millimeters
-    - **cm**, centimeters
-    - **in**, inches
+    - `px`, pixel, predefined as an asolute measurement equal to 1/96 of an inch in CSS3.
+    - `pt`, points (1/72 inch)
+    - `pc`, picas, 1 picas = 12 points = 1/6 inch
+    - `mm`, millimeters
+    - `cm`, centimeters
+    - `in`, inches
 
-**em measurements**: it is calculated as the distance between baselines when the font is set without any extra space between the lines. **For text width with a font size of 16 pixels, an em measures 16 pixels; for 12-pixel text, an em euqals 12 pixels, and so on**.
+**`em` measurements**: it is calculated as the distance between baselines when the font is set without any extra space between the lines. **For text width with a font size of 16 pixels, an `em` measures 16 pixels; for 12-pixel text, an `em` euqals 12 pixels, and so on**.
+
+**Percentages**, it is more straightforward with percentages, which measures relatively to the parent length. When the parent width is `800px` then `50%` would become `400px`.
 
 **Keywords**, they are predefined absolute keywords: xx-large, x-large, large, medium, small, x-small, xx-small. The keywords *do not correspond to particular measurements, but rather are scaled consistently in relation to one another*. *medium* is set as default in current browser. The relative keywords, *larger* and *smaller*, are used to shift the size of text relative to the size of the parent element text. The exact amount of the size change is determined by each browser and is out of control.
 
