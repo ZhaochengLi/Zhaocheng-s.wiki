@@ -730,6 +730,7 @@ There are two ways to refer to an external style sheet: the **link** element and
 - [Padding](#padding)
 - [Borders](#borders)
 - [Margins](#margins)
+- **`position`**
 - [Assigning Display Roles](#assigning-display-roles)
 - [Adding Drop Shadows to Boxes](#adding-drop-shadows-to-boxes)
 
@@ -963,6 +964,16 @@ It works the same way as the **padding** properties, including shorthands.
 - **Margins on inline elements**. You can apply top and bottom margins to inline text elements, but it won't add vertical space above and below the elementm and the height of the inline will not change. However, if you apply left and right margins to inline text elements, margin space will be held clear before and after the text in the flow of the element, even if that element breaks over several lines. Just to keep thing interesting, margins on replaced elements, such as images, do reder on *all sides*, and therefore do affect the height of the line.
 
 - **Negative margins**. It worth noting that it is possible to specify negative values for margins. When you apply a negative margins, the content, padding, and border are moved in the opposite direction that would have resulted from a positive margin value.
+
+#### `position`, it specifies how an element is positioned in a document, while the `top`, `right`, `bottom`, and `left` properties determine the final location of positioned elements.
+- Values: `relative` | `absolute` | `fixed` | `sticky` | `static`
+- Default: `static`
+- Inherits: yes
+- `statis`. Elements render in order, as they appear in the document flow.
+- `absolute`. The element is positioned relative to its first positioned (not static) ancestor element.
+- `fixed`. The element is positioned relative to the browser window.
+- `relative`. The element is positioned relative to its normal position, so "left: 20px;" adds 20 pixels to the element's LEFT position.
+- `sticky`. The element is positioned based on the user's scroll position. A `sticky` element toggles berween `relative` and `fixed`, depending on the scroll positon. It is positioned relative until a given offset position is met in the viewpoint - then it "sticks" in place (like `position: fixed`).
 
 #### Assigning Display Roles
 **diaplay**: It allows authors to specify how elements should behave in layouts.
