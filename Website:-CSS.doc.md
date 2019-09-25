@@ -730,7 +730,7 @@ There are two ways to refer to an external style sheet: the **link** element and
 - [Padding](#padding)
 - [Borders](#borders)
 - [Margins](#margins)
-- **`position`**
+- [**`position`**](#position)
 - [Assigning Display Roles](#assigning-display-roles)
 - [Adding Drop Shadows to Boxes](#adding-drop-shadows-to-boxes)
 
@@ -965,7 +965,8 @@ It works the same way as the **padding** properties, including shorthands.
 
 - **Negative margins**. It worth noting that it is possible to specify negative values for margins. When you apply a negative margins, the content, padding, and border are moved in the opposite direction that would have resulted from a positive margin value.
 
-#### `position`, it specifies how an element is positioned in a document, while the `top`, `right`, `bottom`, and `left` properties determine the final location of positioned elements.
+#### `position`
+It specifies how an element is positioned in a document, while the `top`, `right`, `bottom`, and `left` properties determine the final location of positioned elements.
 - Values: `relative` | `absolute` | `fixed` | `sticky` | `static`
 - Default: `static`
 - Inherits: yes
