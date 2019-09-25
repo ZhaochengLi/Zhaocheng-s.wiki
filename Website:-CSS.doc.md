@@ -734,26 +734,26 @@ There are two ways to refer to an external style sheet: the **link** element and
 - [Adding Drop Shadows to Boxes](#adding-drop-shadows-to-boxes)
 
 #### The Element Box
-Every element in a document, both block-level and inline, generates a rectangular **element box**.
+**Every element in a document, both block-level and inline, generates a rectangular element box.**
 
-        -----------------------------outer edge-------------------------------
+        -----------------------------Outer edge-------------------------------
         - Margin Area                                                        -
         -     ---------------------Border (optional)--------------------------
         -     - Padding Area (optional)                                      -
-        -     -    ------------------inner edge-------------------------------
+        -     -    ------------------Inner edge-------------------------------
         -     -    - Content Area                                            -
         -     -    -----------------------------------------------------------
         ----------------------------------------------------------------------
 
-- **Content Area**. It is the core of the element box. The content area is indicated by text in a white box.
+- **Content Area**. It is the **core** of the element box. The content area is indicated by text in a white box.
 - **Inner edges** of the element box are the edges of content area. In real pages, the edge of the content area would be invisible.
 - **Padding** is the area held between the content area and an optional border. Padding is optional.
 - **Border** is a line (or stylized line) that surrounds the element and its padding. Borders are also optional.
 - **Margin** is an optional amount of space added on the outside of the border. In real pages, margins are always transparent, allowing the bcakground of the parent element to show through.
-- **Outer edge** of the margin area make up the outer edges of the element box. This is the total area the element takes up on the edge, and it indicates the width of the content area plus the total amount of padding, border, and margins applied to the element. In real pages, the edge of the margin is invisible.
+- **Outer edge**. The outside edges of the margin area make up the outer edges of the element box. **This is the total area the element takes up on the edge**, and it indicates the width of the content area plus the total amount of padding, border, and margins applied to the element. In real pages, the edge of the margin is invisible.
 
 **Padding vs. Margin**:
-> Padding goes around all four sides of the content and you can target and change the padding for each side with CSS. Margin is the space between the border and next element. The space outside the border between it and the other elements is the margin.
+> Padding goes around all four sides of the content and you can target and change the padding for each side with CSS. **Margin is the space between the border and next element. The space outside the border between it and the other elements is the margin.**
 
 #### Specifying Box Dimensions
 - [`box-size`](#box-size)
@@ -761,7 +761,7 @@ Every element in a document, both block-level and inline, generates a rectangula
 - [`height`](#height)
 - [`overflow`](#overflow)
 
-By default, the width and height of a block element is calculated automatically by the browser. It will be as wide as the browser window or other containing block element, and as tall as necessary to fit the content. However, you can use the **width** and **height** properties to make the content area of an element a specific width or height.
+By default, the width and height of a block element is calculated automatically by the browser. **It will be as wide as the browser window or other containing block element, and as tall as necessary to fit the content**. However, you can use the **width** and **height** properties to make the content area of an element a specific width or height.
 
 Unfortunately, setting box dimensions is not as simple as just dropping those properties in your style sheet. **You have to know exactly which part of the element box you are sizing**.
 
