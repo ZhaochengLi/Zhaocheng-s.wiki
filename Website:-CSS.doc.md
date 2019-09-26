@@ -826,16 +826,16 @@ When an element is set to a size that is too small for its content, it is possib
 - `scroll`, it is added to the element box to let users scroll through the content. Be aware that when you set the value to `scroll`, the scrollbars will always be there, even if the content fits in the specified height just fine.
 - `auto`, it allows the browser to decide how to handle overflow. In most cases, scrollbars are added only when the content does not fit and they are needed.
 
-#### Padding
-**Padding** is the space between the content area anf the border (or the place the border would be if one isn't specified). This is helpful to add padding to elements when using a background color or a border. It gives the content a little breathing room, and prevents the border or edge of the background from bumping right up against the text.
+#### `padding`
+**`Padding`** is the space between the content area anf the border (or the place the border would be if one isn't specified). This is helpful to add padding to elements when using a background color or a border. It gives the content a little breathing room, and prevents the border or edge of the background from bumping right up against the text.
 
-**padding-top, padding-right, padding-bottom, padding-left**
+**`padding-top`, `padding-right`, `padding-bottom`, `padding-left`**
 - Values: length measurement | percentage | inherit
 - Default: 0
 - Applies to: all elements except table-row, table-row group, table-header-group, table-footer-group, table-column, and table-column-group
 - Inherits: no
 
-**padding**
+**`padding`**
 - Values: length measurement | percentage | inherit
 - Default: 0 
 - Applies to: all elements
@@ -849,13 +849,13 @@ When an element is set to a size that is too small for its content, it is possib
 A border is simply a line drawn around the content area and its (optinoal) padding.
 
 ##### Border style
-**border-top-style, border-right-style, border-bottom-style, border-left-style**
+**`border-top-style`, `border-right-style`, `border-bottom-style`, `border-left-style`**
 - Values: none | dotted | dashed | solid | double | groove | ridge | inset | outset | inherit
 - Default: none
 - Applies to: all elements
 - Inherits: no
 
-**border-style**
+**`border-style`**
 - Values: none | dotted | dashed | solid | double | groove | ridge | inset | outset | inherit
 - Default: none 
 - Applies to: all elements
@@ -863,13 +863,13 @@ A border is simply a line drawn around the content area and its (optinoal) paddi
 - the way of using it is the same as above.
 
 ##### Border width (thickness)
-**border-top-width, border-right-width, border-bottom-width, border-left-width**
+**`border-top-width`, `border-right-width`, `border-bottom-width`, `border-left-width`**
 - Values: length units | thin | medium | thick | inherit
 - Default: medium
 - Applies to: all elements
 - Inherits: no
 
-**border-width**
+**`border-width`**
 - Values: length units | thin | medium | thick | inherit
 - Default: medium
 - Applies to: all elements
@@ -877,27 +877,27 @@ A border is simply a line drawn around the content area and its (optinoal) paddi
 
 ##### Border color
 
-**border-top-color, border-right-color, border-bottom-color, border-left-color**
+**`border-top-color`, `border-right-color`, `border-bottom-color`, `border-left-color`**
 - Values: color name or RGB value | transparent | inherit
 - Default: the value of the color property for the element
 - Applies to: all elements
 - Inherits: no
 
-**border-color**
+**`border-color`**
 - Values: color name or RGB value | transparent | inherit
 - Default: the value of the color property for the element
 - Applies to: all elements
 - Inherits: no
 
 ##### Combining style, width, and color
-**border-top, border-right, border-bottom, border-left**
-- Values: border-style border-width border-color | inherit
+**`border-top`, `border-right`, `border-bottom`, `border-left`**
+- Values: `border-style` `border-width` `border-color` | inherit
 - Default: defaults for each property
 - Applies to: all elements
 - Inherits: no
 
-**border**
-- Values: border-style border-width border-color | inherit
+**`border`**
+- Values: `border-style` `border-width` `border-color` | inherit
 - Default: defaults for each property
 - Applies to: all elements
 - Inherits: no
@@ -905,13 +905,13 @@ A border is simply a line drawn around the content area and its (optinoal) paddi
 ##### Rounded corners with border-radius
 Boxes with rounded corners have become a trendy style element over recent years.
 
-**border-top-left-radius, border-top-right-radius, border-bottom-right-radius, border-bottom-left-radius**
+**`border-top-left-radius`, `border-top-right-radius`, `border-bottom-right-radius`, `border-bottom-left-radius`**
 - Values: length measurement | inherit
 - Default: 0
 - Applies to: all elements
 - Inherits: no
 
-**border-radius**
+**`border-radius`**
 - Values: 1, 2, 3, or 4 length percentage values
 - Default: 0
 - Applies to: all elements
@@ -932,7 +932,7 @@ If you really want to see something really nutty, take a look at a **border-radi
 ##### Picture-perfect borders
 We'll look at using the image of your choice. This property eliminates the need to cut up separate image files and add a bunch of useless markup to contain them.
 
-**border-image**: (we will not talk about it more, since it is rarely used right now)
+**`border-image`**: (we will not talk about it more, since it is rarely used right now)
 - Values: border-image-source border-image-slice border-image-width border-image-outset border-image-repeat
 - Default: defaults for each property
 - Applies to: all elements except elements where `border-collapse` is `collapse`
@@ -943,13 +943,13 @@ We'll look at using the image of your choice. This property eliminates the need 
 
 Adding a margin to the **body** element adds space between the page content and the edges of the browser window.
 
-**margin-top, margin-right, margin-bottom, margin-left**
+**`margin-top`, `margin-right`, `margin-bottom`, `margin-left`**
 - Values: length measurement | percentage | auto | inherit
 - Default: auto
 - Applies to: all elements
 - Inherits: no
 
-**margin**
+**`margin`**
 - Values: length measurement | percentage | auto | inherit
 - Default: auto
 - Applies to: all elements except elements with table display types other than table-caption, table, and inline-table
@@ -961,20 +961,9 @@ It works the same way as the **padding** properties, including shorthands.
 - **Collapsing margins**. It is the top and bottom margins of neighboring elements **collapse**. This means that insead of accumulating, adjacent margins overlap, and only the largest value will be used.
     - for example, given two paragraphs, if the top element has a bottom margin of 4 ems, and the following element has a top margin of 2 ems, the resulting margin space between elements DOES NOT add up to 6 ems. It will be 4 ems, the largest specified value.
 
-- **Margins on inline elements**. You can apply top and bottom margins to inline text elements, but it won't add vertical space above and below the elementm and the height of the inline will not change. However, if you apply left and right margins to inline text elements, margin space will be held clear before and after the text in the flow of the element, even if that element breaks over several lines. Just to keep thing interesting, margins on replaced elements, such as images, do reder on *all sides*, and therefore do affect the height of the line.
+- **Margins on inline elements**. **You can apply top and bottom margins to inline text elements, but it won't add vertical space above and below the element and the height of the inline will not change**. However, if you apply left and right margins to inline text elements, margin space will be held clear before and after the text in the flow of the element, even if that element breaks over several lines. Just to keep thing interesting, margins on replaced elements, such as images, do render on *all sides*, and therefore do affect the height of the line.
 
 - **Negative margins**. It worth noting that it is possible to specify negative values for margins. When you apply a negative margins, the content, padding, and border are moved in the opposite direction that would have resulted from a positive margin value.
-
-#### `position`
-It specifies how an element is positioned in a document, while the `top`, `right`, `bottom`, and `left` properties determine the final location of positioned elements.
-- Values: `relative` | `absolute` | `fixed` | `sticky` | `static`
-- Default: `static`
-- Inherits: yes
-- `statis`. Elements render in order, as they appear in the document flow.
-- `absolute`. The element is positioned relative to its first positioned (not static) ancestor element.
-- `fixed`. The element is positioned relative to the browser window.
-- `relative`. The element is positioned relative to its normal position, so "left: 20px;" adds 20 pixels to the element's LEFT position.
-- `sticky`. The element is positioned based on the user's scroll position. A `sticky` element toggles berween `relative` and `fixed`, depending on the scroll positon. It is positioned relative until a given offset position is met in the viewpoint - then it "sticks" in place (like `position: fixed`).
 
 #### Assigning Display Roles
 **diaplay**: It allows authors to specify how elements should behave in layouts.
@@ -995,13 +984,13 @@ Another useful value for display is **none**, which removes the content from the
 One popular use of **display: none** is to prevent certain content in the cource document from displaying in specific area, such as when the page is printed or displayed on devices with small screens. For example, you could have a paragraph that appears when the document is printed, but it is not part of the page when it is displayed on a computer screen.
 
 #### Adding Drop Shadows to Boxes
-**box-shadow**
+**`box-shadow`**
 - Value: "horizontal offset" "vertical offset" "blur distance" "spread distance" color inset | none
 - Default: none
 - Applies to: all elements
 - Inherits: no
 
-The value of the **box-shadow** property should seem familiar after working with **text-shadow**: specify the horizontal and vertical offset distance, the amount the shadow should blur, and a color.
+The value of the `box-shadow` property should seem familiar after working with `text-shadow`: specify the horizontal and vertical offset distance, the amount the shadow should blur, and a color.
 
         //it adds a simple box shadow, 6 pixels to the right and 6 pixels down, without blur or spread
         box-shadow: 6px 6px #666 
@@ -1030,16 +1019,16 @@ In this chapter, we will look at floating and positioning, the CSS methods for b
 #### Normal Flow
 In the CSS layout model, text elements are laid out from top to bottom in the order in which they appear in the source, and from left to right (in left-to-right reading languages). Block elements stack up on top of one another and fill the available width of the browser window or other containing element. Inline elements and text characters line up next to one another to fill the block elements.
 
-When the window or containing element is resized, the block elements expand or contract to the new width, and the inline content reflows to fit.
+**When the window or containing element is resized, the block elements expand or contract to the new width, and the inline content reflows to fit.**
 
-Objects in the normal flow affect the layout of the objects around them. This is the behavior you've come to expect in web page --- elements do not overlap or bunch up. They make room for one another.
+**Objects in the normal flow affect the layout of the objects around them. This is the behavior you've come to expect in web page --- elements do not overlap or bunch up. They make room for one another.**
 
 In this chapter we will be paying attention to whether elements are in the flow or removed from the flow. **Floating and positioning change the relationship of elements to the normal flow in different ways**.
 
 #### Floating
-**float**: it moves the an element as far as possible to the left ot right, allowing the following content to wrap around it. It is alfen used to create multicolumn layouts, navigation toolbars from lists, and table-like alignment without tables.
+**`float`**: it moves the an element as far as possible to the left or right, allowing the following content to wrap around it. It is alfen **used to create multicolumn layouts, navigation toolbars from lists, and table-like alignment without tables**.
 
-- Values: left | right | none | inherit
+- Values: `left | right | none | inherit`
 - Default: none
 - Applies to: all elements
 - Inherit: no
@@ -1057,10 +1046,10 @@ We will demostrate this by applying the property on the **img** element. We can 
 
 In this way, we've gotten rid of a lot of wasted space on the page, but now the text is bumping right up against the image. Moreover, by adding a margin, we can add some space between the image element and the surrounding text.
 
-Through steps above, we can see some behaviors of floated elements.
-- A floated element is like an island in a stream. First and foremost, you can see that the image is removed from its position in the normal flow yet continues to influence the surrounding content. The subsequent paragraph text reflows to make room for the floated **img** element. **One popular analogy compares floats to islands in a stream --- they are not in the flow, but the stram has to flow around them**.
-- Floats stay in the content area of the containing element. The floated image is placed within the content area (the inner edges) of the paragraph that contains it. It does not extend into the padding area of the paragraph.
-- Margins are maintained. Margins are held on all sides of the floated area. In other words, the entire element box, from outer edge to outer edge, is floated.
+Through steps above, we can see some **behaviors** of floated elements.
+- A floated element is like an **island in a stream**. First and foremost, you can see that the image is removed from its position in the normal flow yet continues to influence the surrounding content. The subsequent paragraph text reflows to make room for the floated **img** element. **One popular analogy compares floats to islands in a stream --- they are not in the flow, but the stram has to flow around them**.
+- **Floats stay in the content area of the containing element**. The floated image is placed within the content area (the inner edges) of the paragraph that contains it. It does not extend into the padding area of the paragraph.
+- **Margins are maintained**. Margins are held on all sides of the floated area. In other words, the entire element box, from outer edge to outer edge, is floated.
 
 ##### Floating inline and block elements
 - For the inline text element
@@ -1093,16 +1082,103 @@ Through steps above, we can see some behaviors of floated elements.
             width: 200px;
             ... ...
         }
-    - You must provide a **width** for floated block elements. If you don't, the width of the floated block will be set to **auto**, which fills the available width of the browser window or other containing element. There's not much sense of having a full-width floated box, because the idea is to wrap text next to the float, not start below it.
-    - Elements do not float higher than their reference in the source. A floated block will float to the left or right relative to where it occurs in the source, allowing the following elements in the flow to wrap around it. It will stay below any block elements that precede it in the flow (in effect, it is "blocked" by them). That means you can't float an element up to the top corner of a page, even if its nearest ancestor is the **body** element. If you want a floated element to start at the top of the page, it must appear first in the document source.
+    - **You must provide a `width` for floated block elements**. If you don't, the width of the floated block will be set to **auto**, which fills the available width of the browser window or other containing element. There's not much sense of having a full-width floated box, because the idea is to wrap text next to the float, not start below it.
+    - **Elements do not float higher than their reference in the source**. A floated block will float to the left or right relative to where it occurs in the source, allowing the following elements in the flow to wrap around it. It will stay below any block elements that precede it in the flow (in effect, it is "blocked" by them). That means you can't float an element up to the top corner of a page, even if its nearest ancestor is the **body** element. If you want a floated element to start at the top of the page, it must appear first in the document source.
 
 ##### Clearing floated elements
+If you are going to be floating elements around, it's important to know how to turn the text wrapping offanf get back to layout as usual. This is donw by *clearing* the element that you want to start below the float.
 
+**`clear`**: applied to prevent an element from appearing next to a floated element and forces it to start against the next available "clear" space below the float.
+- **values**: `left | right | both | none | inherit`
+- **default**: none
+- **applies to**: block-level elements only
+- **inherits**: no
+- you use `clear: left;` to start the element below any elements that have been floated to the left. Smilarly, the value `right` makes the element clear all floats  on the right edge of the containing block. If there are multiple floated elements, and you want to be sure an element starts below all of them, use the `both` value to clear floats on both sides.
 
+##### Float multiple elements
+It is fine to float multiple elements on a page or even within a single element. **In fact it is only way to turn a list of links into a horizontal menu.**
 
+For example, we make a series of sequential paragraphs floated to the same side, the first three floats start stacking up from the left edge, but when there is not enough room for the fourth, it moves down and to the left until it bumps into something --- in this case, the edge of the browser window.
 
+We can apply this more practical, like a navigation manu. There are various ways to converting it to a horizontal bar, but the primary staps in our floating example are as follows:
 
+        // 1. turn of the bullets, and set padding and margins to zero
+        ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
 
+        // 2. float each list to the left so they line up, taking advantage of the multiple float behavior described ealier.
+        ul li {
+            float: left;
+        }
+
+        // 3. make the anchor elements in the list items (a) display as block elements so you can set the dimensions, paddings, margins, and other visual styles.
+        ul li a {
+            display: block;
+            ... ...
+        }
+        
+        // 4. then clear the element that comes after the menu in the document so it starts below the menu.
+
+##### Containing floats: float containment
+By default, floats are designed to hang out of the element they are contained in. That is just fine for allowing text to flow around a floated image. But sometimes it causes unwanted behaviors.
+
+For example, **sometimes the border stretched to contain all the content, but the floated image hangs right out the bottom.**
+
+And if you float all the elements in a container element -- as you might do to create a multicolumn layout -- there will be no elements remaining in the flow to hold the containing element open. 
+
+For example, the `#container div` contains two paragraphs. The view of the normal flow (left) shows that the `#container` has a background color and border that wraps around the content. However, when both paragraphs are floated, the element box for the `#container` closes up to have a height of zero, leaving the floats hanging down below (you can still see the empty border at the top). This clearly is not the effect we are after.
+
+But the fix to this problem is quite straightforward. One option is to float the containing element as well and give it a width of 100%.
+
+        #container {
+            float: left;
+            width: 100%;
+            ...
+            ...
+        }
+The other common solution is to use `overflow` property. You can also add `width: 100%`, but note that if your container element has a border, the 100% width will make the border hang outside of the browser window.
+
+##### Here we left two interesting applications:
+- Making a Navigation Bar
+- Using Floats to Create Columns
+
+##### Mixing `%` and `em`s
+In the previous exercise, we specified margins in a combination of percentage valus and ems. It is common in contemporary web development, particularly for creating fluid layouts that respond to the size of the viewpoint. **Some developers use percentages for all horizontal measurements so they are relative to the viewpoint size, but use ems for all vertical measurements because it is in keeping with the scale and the rhythm of lines of text.** This techniques is a preference, not a requirement, but it is something to keep in mind.
+
+#### Positioning Basics
+**`position`**: it indicates that an element is to be positioned and specifies which positioning method to use.
+- **values**: `static | relative | absolute | fixed | inherit`
+- **default**: `static`
+- **applies to**: all elements
+- **inherits**: no
+
+`static`
+- this is the normal positioning scheme in which elements are positioned as they **occur in the normal document flow**.
+
+`relative`
+- **it moves the box relative to its original position in the flow**. The distinctive bahavior of relative positioning is that **the space the element would have occupied in the normal flow is preserved as an empty space.**
+
+`absolute`
+- the absolutely positioned elements are removed from the document flow entirely and positioned with respect to the browser window or a containing element. Unlike relatively positioned elements, the space they would have occupied is closed up. In fact, they have no influence at all on the layout of surrounding elements.
+
+`fixed`
+- the element stays in one position in the window even when the document scrolls. Fixed elements are removed from the document flow anf positioned relative to the browser window (or other viewpoint) rather than another element in the document.
+
+Each positioning method has its purpose, but `absolute` positioning is the most versatile. **With absolute positioning, you can place an object anywhere in the viewpoint or within another element. Absolute positioning can even be used to create multicolumn layouts, but it is more commonly used for small tasks, like positioning a search box in the top corner of a header. You can use absolute positioning to break an image or chunk out of its comtaining box, creating hanging indents or overlap effect**. It is a handy tool when used careully and sparingly.
+
+##### Specifying position
+Once you established the positioning method, the actual position is specified with four **offset** properties.
+
+**`top, right, bottom, left`**
+- **values**: length measurement | percentage | `auto` | `inherit`
+- **default**: `auto`
+- **applies to**: posiitoned elements (where position value is *relative, absolute* or *fixed*)
+- **inherits**: no
+
+The values provided for each of the offset properties defines the distance the element should be moved away from that respective edge. For example, the value of `top` defines the distance the top **outer edge** of the positioned element should be offset from the top edge of the browser or other containing element.
 
 
 
