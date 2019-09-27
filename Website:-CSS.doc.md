@@ -1202,11 +1202,67 @@ Absolute positioning works a bit differently and is actually a more flexible met
             left: 60px;
             background-color: fuchsia;
         }
-In this case, the space once occupied by the `em` element is now closed up, as is the case for all absolutely positioned elements.
+In this case, the space once occupied by the `em` element is now closed up, as is the case for all absolutely positioned elements. In its new positionm the element box overlaps the surrounding content. In the end, absolutely positioned elements have no influence whatsoever on the layout of surrounding elements. The most significent difference here, is the **location** of the positioned element. This time, the offset values position the `em` element 30 pixels down and 60 pixels to the right of the top-left corner of the **browser window**.
 
+However, the absolute positioning is not alway placed relative to the browser window, but to its nearest containing block. It just so happens that the nearest containing block is the root(`html`) element, also known as the **initial containing block**, so the offset values position the `em` element relative to the whole document.
 
+##### Containing blocks
+The position and size of an element's box(ex) are sometimes calculated relative to a certain rectangle, called the containing block of the element. So it is critical to have an awareness of the containing block of the element you want to position. We sometimes refer to this as the **positioning context**.
 
+The rules are basically:
+- If the posiitoned element is not contained within another positioned element, then it will be placed relative to the initial containing block (created by the `html` element).
+- But if the element has an ancestor (i.e., is contained within an element) that has its position set to **relative**, **absolute**, or **fixed**, the element will be positioned relative to the edges of that element instead.
 
+The most common way to make an element into a containing block is to set the `position` to `relative`, but do not move it with offset values. Also,
+- the offset values apply to the outer edges of the element box (from margin edge to margin edge), and
+- absolutely positoned elements always behave as block-level elements. For examle, the margins on all sides are maintained, even though this is an inline element. It also permits a width to be set for the element.
+
+##### Specifying position
+Now that you have a better feel for the containing block concept, let's take some time to get better acquainted with the offset properties. So far, we've only seen an element moved a few pixels down and to the right, but that's not all you can do.
+
+**pixels measurements**
+- As mentioned earlier, the positive offset values push the positioned element box away from the specified edge and toward the center of the containing block. If there is no value provided for a side, it is set to **auto**, and the browser adds enough space to make the layout work.
+- In fact, the CSS specification provides a daunting set of rules for handling conflicts, but the upshot is that you should just be careful not to over-specify box properties and offsets. Gnerally, a width (factoring in optional padding, border, and margin) and one or two offset properties are all that are necessary to achieve the layout you're looking for. Let the browser take care of the remaining calculations.
+
+**percentage values**
+- You can also specify positions with percentage values. Be carefule when positioning elements at the bottom of the initial containing block (the `html` element`). Although you may expect it to be positioned at the bottom of the whole page, browsers actually place the element in the bottom corner of the browser window. Results may be unpredictable. **If you want something positioned in a bottom corner of your page, put it in a containing block element at the end of the document source, and go from there**.
+
+##### Exercise
+- **Absolute positioning**
+
+##### `z-index`: the stacking order
+- **values**: number | `auto` | `inherit`
+- **default**: `auto`
+- **applies to**: positioned elements
+- **inherits**: no
+
+As we've seen before, absolutely positioned elements overlap other elements, so it folows the multiple positioned elements have the potential to stack up on one another.
+
+By default, elements stack up in the order in which they appear in the document, but you can change the stacking order with the `z-index` property. The value of the `z-index` property is a number (positive or nagative). The higher the number, the higher the element will appear in the stack. Lower elements and negative values move the element lower in the stack.
+
+For example, take a look at three paragragh elements, each containing a letter image (A, B, and C), that have been positioned in a way that they overlap on the page.
+
+        // the markup
+        <p id="A"><img src="A.gif" alt="A"></p>
+        <p id="B"><img src="B.gif" alt="B"></p>
+        <p id="C"><img src="C.gif" alt="C"></p>
+
+        // the style sheet
+        #A { z-index: 10; ... ...}
+        #B { z-index: 5; ... ...}
+        #C { z-index: 1; ... ...}
+
+By default, the paragraph "C" would appear on top because it appears last in the source. However, by assigning higher `z-index` values to paragraphs "A" and "B", we can force them to stack in oue preferred order. Note that the values of `z-index` do not need to be sequential, and they do not relate to anything in particular. All that matters is that higher number values position the element higher in the stack. If you want to guarantee that a positioned element always ends up on top, assign it a very high `z-index`, such as `z-index: 100;`.
+
+#### Fixed Positioning
+For most part, fixed positioning works just like absolute positioning. The significant difference it that the offset values for fixed elements are always relative to the **viewpoint**, which means the positioned element stays put even when the rest of the page scrolls.
+
+## Page Layout With CSS
+- [Page Layout Strategies](#page-layout-strategies)
+- [Page Layout Techniques](#page-layout-techniques)
+- [Multicolumn Layouts Using Floats](#multicolumn-layouts-using-floats)
+- [Positioned Layout](#positioned-layout)
+- [Top-to-Bottom Column Backgrounds](#top-to-bottom-column-backgrounds)
 
 
 
