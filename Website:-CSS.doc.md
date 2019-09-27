@@ -1178,7 +1178,31 @@ Once you established the positioning method, the actual position is specified wi
 - **applies to**: posiitoned elements (where position value is *relative, absolute* or *fixed*)
 - **inherits**: no
 
-The values provided for each of the offset properties defines the distance the element should be moved away from that respective edge. For example, the value of `top` defines the distance the top **outer edge** of the positioned element should be offset from the top edge of the browser or other containing element.
+The values provided for each of the offset properties defines the distance the element should be moved away from that respective edge. For example, the value of `top` defines the distance the top **outer edge** of the positioned element should be offset from the top edge of the browser or other containing element. A position value for `top` results in the element box moving **down** by that amount. Similarly, a positive value for `left` would move the positioned element to the right (toward the center of the containing block) by that amount.
+
+#### Relative Positioning
+`relative` positioning moves an element relativeto its original spot in the flow. The space it would have oppupied is preserved and continues to influence the layout of surrounding content.
+
+        em {
+            position: relative;
+            top: 30px;
+            left: 60px;
+            background-color: fuchsia;
+        }
+The inline `em` element is moved 30 pixels down from its initial position and 60 pixels to the right. Remember that the offset property values move the element away from the specified edge. Meanwhile, you can see **the original space in the document flow is preserved**, the surrrounding content is laid out as though the element were still there. Also, the **overlap happen**, because it is a posiitoned element, it can potentially overlap other element.
+
+The empty space left behind by relatively positioned objects can be a little awkward, so this method is not used as often as absolute positioning. However, relative positioning is commonly used to create a "positioning context" for an absolutely positioned element.
+
+#### Absolute Positioning
+Absolute positioning works a bit differently and is actually a more flexible method for accurately placing items on the page than relative positioning.
+
+        em {
+            position: absolute;
+            top: 30px;
+            left: 60px;
+            background-color: fuchsia;
+        }
+In this case, the space once occupied by the `em` element is now closed up, as is the case for all absolutely positioned elements.
 
 
 
