@@ -3,7 +3,7 @@ Introduction to JavaScript!
 - [Introduction to JavaScript](#introduction-to-javascript)
 - [Using JavaScript](#using-javascript)
 
-### Introduction to JavaScript
+## Introduction to JavaScript
 
 #### Intro
 JavaScript is the programming language that adds interactively and custom behaviors to our sites. It is a **client-side scripting language**, which means it runs on the user's machine and not on the server, as other web programming languages such as PHP and Ruby do. That means JS is reliant on the browser's capabilities and settings. It may not even be available at all, either because the user has chosen to turn it off or because the device does not support it.
@@ -141,7 +141,7 @@ here is an example:
         var number = double(20);
         alert(total); // alerts 40 since we declare it globally. It "leaked out"
 
-Remeber we can not control all the code in play on our page. It is very common for pages to include code written by third parties, for example:
+Remember we can not control all the code in play on our page. It is very common for pages to include code written by third parties, for example:
 - scripts to render advertisements;
 - user-tracking and analytics scripts;
 - social media "share" buttons;
@@ -214,7 +214,7 @@ Although a bit complex at first glance, this approach allows us to keep our logi
         // or also
         window.addEventListener("click", function(e){// do sth.});
 
-### Using JavaScript
+## Using JavaScript
 We will take a look at some ways that we can put JS to use in modern web design. We will explore DOM scripting, which allows us to manipulate the elements, attributes, and text on a page. You will also learn about "polyfills", which provide older browsers with modern features and normalize functionality. Some JS libraries will also be introduced to make developers' lives easier with collections of polyfills and shortcuts for common tasks.
 
 - [Meet the DOM](#meet-the-dom)
@@ -224,9 +224,86 @@ We will take a look at some ways that we can put JS to use in modern web design.
 #### Meet the DOM
 The **Document Object Model (DOM for short)** gives us a way to access and manipulate the content of a document. We commonly use it for HTML, but it worked with any XML language as well.
 
-The DOM is a programming interface (an API) for HTML and XML pages. It provides a structured map of the document, as well as a set of methods to interface with the elements contained therein. Effectively, it translates our markup into a format that JS (and other languages) can understand. Basically, the DOM serves as a map to all the elements on a page. We can use it to find elements by their names or attributes, then add, modify, or delete elements and their content.
+The DOM is a programming interface (an API) for HTML and XML pages. It provides a structured map of the document, as well as a set of methods to interface with the elements contained therein. Effectively, it translates our markup into a format that JS (and other languages) can understand. Basically, **the DOM serves as a map to all the elements on a page. We can use it to find elements by their names or attributes, then add, modify, or delete elements and their content**.
 
-Without the DOM, JS wouldn't have any sense of a document's contents --- and by that, I mean the entirety of the document's contents. Everything from the page's **doctype** to each individual letter in the text can be accessed via the DOM and manipulated with JS.
+**Without the DOM, JS wouldn't have any sense of a document's contents -- and by that, I mean the entirety of the document's contents. Everything from the page's **doctype** to each individual letter in the text can be accessed via the DOM and manipulated with JS**.
+
+##### The Node Tree
+A simple way to think of the DOM is in terms of the document tree. You saw document in this way when you were learning about CSS selectors
+
+        <html>
+            <head>
+                <title>Document Title</title>
+                <meta charset="utf-8">
+            </head>
+            <body>
+                <div>
+                    <h2>Subhead</h2>
+                    <p>Paragraph text with a <a href="foo,html">Link</a> Here.</p>
+                </div>
+                <div>
+                    <p>More text here</p>
+                </div>
+            </body>
+        </html>
+
+into a document tree.
+
+Each element within the page is referred to as a **node**. If you think of DOM as a tree, then each node is an individual branch that can contain further branches. But the DOM **allows deeper access the the content than CSS because it treats the actual content as a node as well**. The elements, the attributes, and the contens are all ndoes in the DOM's node tree.
+
+It also **provides a standardized set of methods and functions through which JS can interact with the elements on our page. Most DOM scripting involves reading from and writing to the document**. There are several ways to use the DOM to find what you want in a document. Let's go over some specific methods we can use for accessing objects defined by the DOM (also calling "crawling the DOM" or "traversing the DOM"), as well as some methods for manipulating those elements.
+
+##### Accessing DOM nodes
+- the `document` object in the DOM identifies the page itself, and more often than not will serve as then starting point for our DOM crawling. It comes with a number of standard properties and methods for accessing collections of elements. For example, the `length` property is a standard property of all arrays. The `document` object comes with a number of built-in properties containing information about the document.
+- for the rest of the learing process, I will also work with a JS file to practice. First of all, try to find the element that has the `id` value "beginner", find the HTML content within that element (`innerHTML`), and save those contents to a variable `foo`.
+
+        var foo = document.getElementById("beginner").innerHTML;
+
+**There are several ways of accessing nodes in the document**
+- **By element name**: `getElementByTagName()`, this method retrieves any element or elements you specify as an argument.
+    
+        var paragraphs = document.getElementByTagName("p");
+        paragraphs[0] is a reference to the first paragraph in the document, similarly,
+        paragraphs[1] refers the second paragraph, and so on. Then we can use it in a loop such as
+        for(var i=0; i<paragraphs.length; i++){
+            // do something with paragraphs[i];
+        }
+
+- **By id attribute value**: `getElementById()`, it returns a *single element* based on that element's ID(the value of its `id` attribute), which we provide to the method as an argument. For example, to access this particular image,
+
+        <image src="photo.jpg" alt="" id="lead-photo">
+        // then with id we can access
+        var photo=document.getElementById("lead-photo");
+
+- **By class attribute value**: `getElementByClassName()`, this allows you to access nodes in the document based on the value of a **class** attribute. For example, this statement assigns any element with a **class** value of "column-a" to the variable **firstColumn** so it can be accessed easily from within a script.
+
+        var firstColumn = document.getElementByClassName("column-a");
+
+Like `getElementByTagName`, this returns a nodeList that we can reference by index or loop through one at a time.
+- **By selector**: `querySelectorAll()`, it allows you to access nodes of the DOM based on a CSS-style selector. It can be as simple as accessing the child elements of a specific element,
+
+        var sidebarPara = document.querySelectorAll(".sidebar p");
+or as complex as selecting an element based on an attribute,
+
+        var textInput = document.querySelectorAll("Input[type="text"]");
+Similarly, it will also generate a nodeList, even if the selector matches only a single element.
+- **Accessing an attribute value**: `getAttribute`, as mentioned earlier, elements aren't the only things you can access with the DOM. To get the value of an attribute attached to an element node, we call `getAttribute()` with a single argument: the attribute name. For example, assuming that we have an imge, *source.jpg*, marked up like this,
+
+        <img src="strad.jpg" alt="", id="lead-image">
+In the following steps, we can access that specific image (`getElementById`) and save a reference to it in a variable. At that point, we could access any of the element's attribute (**alt, src,** or **id**) by specifying it as an argument in the `getAttribute` method.
+
+        var bigImage = document.getElementById("lead-image");
+        alert(bigImage.getAttribute("src")); // Alerts "strad.jpg".
+
+        
+
+
+
+
+
+
+
+
 
 
 
