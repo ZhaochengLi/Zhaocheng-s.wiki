@@ -1264,6 +1264,20 @@ For most part, fixed positioning works just like absolute positioning. The signi
 - [Positioned Layout](#positioned-layout)
 - [Top-to-Bottom Column Backgrounds](#top-to-bottom-column-backgrounds)
 
+#### Page Layout Strategies
+As you know, web pages appear on browsers of all sizes, from tiny phone screens to cinema displays. In addition, users can resize their text, which has an impact on the layout of the page. Over time several standard page layout approaches has emerged that address these issues in various ways:
+
+- [**Fixed layouts**](#fixed-layouts) stay put at a specific pixel width regardless of the size of the browser window or text size.
+- [**Fluid (or liquid) layouts**](#fluid-layouts) resize proportionally when the browser window resizes.
+- [**Elastic layouts**](#elastic-layouts) resize proportionally based on the size of the text.
+- [**Hybrid layouts**](#hybrid-layouts) combine fixed and scalable areas.
+
+##### Fixed Layouts
+**Intro**: they are created as a specific pixel width as determined by the designer. They allow the designer to control the relationship of page elements, alignment, and line lengths. This layout approach became popular due to the fact that folks have traditionally viewed the Web promarily on desktop monitors with ample real estate, and web designer were keen on reproducing designs that looked exactly the same on every screen. But time is changing.
+
+When you design a new page to be a specific width, you need to decide a couple of things. First, you need to **pick the width**, usually based on common monitor resolution. You also need to decide **where the fixed-width layout should be positioned in the browser window**. By default, it stays on the left edge of the browser, withr the extra space to the right of it. You can also center the page, splitting the extra space over left and right margins which may make the page look as though it better fits the browser window.
+
+**One of our main concerns** with using fixed layouts is that is the user's browser window is not as wide as the page, the content on the right edge of the page will be hidden. Although it is possible to scroll horizontally, it may not always be clear that there is more content there in the first place. In addtion, although the structure of the page doesn't change, if a user has text set to a very large size to make it easier to read, there may be very few words on a line and the layout may look awkward or break altogether.
 
 
 
