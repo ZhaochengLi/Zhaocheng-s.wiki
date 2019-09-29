@@ -295,20 +295,115 @@ In the following steps, we can access that specific image (`getElementById`) and
         var bigImage = document.getElementById("lead-image");
         alert(bigImage.getAttribute("src")); // Alerts "strad.jpg".
 
-        
+##### Manipulating nodes
+Once we've accessed a node using one of the methods discussed previously, the DOM gives us several built-in methods for manupulating those elements, their attributes and their contents.
 
+**`setAttribute()`**, it sets the value of attribute which we acquired from the element. This method requires two arguments: the attribute to be changed and the new value for that attribute.
 
+        var bigImage = document.getElementById("lead-image");
+        bigImage.setAttribute("src", "lespaul.jpg");
+- **What we can do with changing value of attributes?**
+    - update the **checked** attributes of checkboxes and radio buttons based on user interaction elsewhere on the page.
+    - find the **link** element for our *.css* file and point the **href** value to a different style sheet, changing all the page's styles.
+    - update a **title** attribute with information on an element's state ("this element is currently selected," for example.)
+       
+**`innerHTML`** gives us a simple method for accessing and changing the text and markup inside an element.
+For example, we need a quick way of adding a paragraph of text to the first element on our page with a class of **intro**,
 
+        var introDiv = document.getElementByClassName("intro");
+        introDiv.innerHTML = "<p>This is our intro text</p>";
 
+**`style`** allows you to add, modify, or remove a CSS style from an element. The individual CSS properties are available as properties of the **style** property.
 
+        document.getElementById("intro").style.color = "#fff";
+        document.getElementById("intro").style.backgroundColor = "#f58220";
+- In JavaScript and the DOM, property names that are hyphenated in CSS (such as **background-color** and **border-top-width**) become **camel case** (backgroundColor, borderTopWidth, and so on) so the "-" character isn't mistaken for an operator.
+- the **style** property can also be used to get a style value for use elsewhere in the script. The following statement gets the background color of the **#intro** element and assigns it to the variable,
 
+        var brandColor = document.getElementById("intro").style.backgroundColor;
+##### Adding and removing elements
+So far we've seen examples of getting and setting nodes in the existing document. The DOM also allows developers to change the document structure itself by **adding and removing nodes on the fly**. The methods shown below are more surgical and precise than adding content with `innerHTML`
 
+**`createElement()`** creates a new element. This function accepts a single argument: the element to be created.
+- Once we create an element in this way, that new element remains floating in the JS ether until we add it to the document. Think of it as creating a reference to a new element that lives purely in memory -- something that we can manipulate in JS as we see fit, then add to the page once we're ready.
 
+        var newDiv = document.createElement("div"); 
 
+**`createTextNode()`** enters text into either an element we've created or an existing element on the page.
+- To use it, we provide a string of text as an argument, and the method creates a DOM-friendly version of that text, ready for inclusion on the page. Much like `createElement`, this creates a reference to the new text node that we can store in a variable and able to the page when the time comes.     
 
+        var outText = document.createTextNode("This is our text");
 
+**appendChild()**
+- After creating a new element and a new string of text, we need to make them part of the document. This method takes a single argument: the node you want to add to the DOM. You call it on the existing element that will be its *parent* in the document structure. For example,
 
+        // we have a single div on the page with the id="our-div""
+        <div id="our-div"></div>
+        // say we want to add a paragraph to #our-div that contains the text "Hello, world". We start by creating the p element (document.createElement()) as well as a text node for the content that will go inside it (createTextNode()).
+        var ourDiv = document.getElementById("our-div");
+        var newParagraph = document.createElement("p");
+        var copy = document.createTextNode("Hello, World!");
+        // now we have our element and some text, and we can use appendChild() to put the pieces together.
+        newParagraph.appendChild(copy);
+        ourDiv.appendChild(newParagraph);
+        // the first statement appends copy (that's our "Hello World" text node) to the new paragraph we created (newParagraph), so now that element has some content. The second line appends the newParagraph to the original div (ourDiv). Now ourDiv isn't sitting there all empty in the DOM, and it will display on the page with the content "Hello, world."   
 
+**`insertBefore()`** inserts an element before another element. It takes two arguments: the first is the node that gets inserted, and the second is the element it gets inserted in front of. You also need to know the parent to which the element will be added.
+- For example, to insert a new heading before the paragraph in this markup:
 
+        <div id="our-div">
+            <p id="our-paragraph">Our paragraph text</p>
+        </div>
+- We start by assigning variable names to the div and the p it contains, then create the h1 element and its text node and put them together, just as we saw in the last example,
 
+        var ourDiv = document.getElementById("out-div");
+        var para = document.getElementById("our-paragraph");
 
+        var newHeading = document.createElement("h1");
+        var headingText = document.createTextNode("A new heading");
+        newHeading.appendChild(headingText);
+        // add our new text node to the new heading
+- Finally, in the last statement, the `insertBefore()` method places the **newHeading h1** element before the **para** element inside **ourDiv**.
+
+        ourDiv.insertBefore(newHeading, para);
+
+**`replaceChild()`**
+- it replaces the one node with another and takes two arguments. The first argument is the new child (i.e., the node you want to end up with). The second is the node that gets replaced by the first. Like `insertBefore()`, you also need to identify the parent element in which the swap happens.
+
+        <div id="our-div">
+            <div id="swap-me"></div>
+        </div>
+- and we want to replace the **div** with the **id** "swap-me" with an image. We start by creating a new **img** element and setting the **src** attribute to the path-name to the image file. In the final statement, we use `replaceChild()` to put **newImg** in place of **swapMe**.
+
+        var ourDiv = document.getElementById("our-div");
+        var swapMe = document.getElementById("swap-me");
+        var newImg = document.createElement("img");
+        // create a new image element 
+
+        newImg.setAttribute("src", "path/to/image.jpg");
+        // give the new image a "src" attribute
+        ourDiv.replaceChild(newImg, swapMe);
+
+**`removeChild()`**
+- it removes a node or an entire branch from the document tree. The method takes one argument, which is the node you want to remove. Remember that the DOM thinks in terms of nodes, not just elements, so the child of an element may be the text(node) it contains, not just other elements.
+- like `appendChild`, the `removeChild` method is always called on the parent element of the element to be removed (hence, "remove child"). That means we'll need a reference to both the parent node and the node we've looking to remove. For example,
+
+        <div id="parent">
+            <div id="remove-me">
+                <p>Pssh, I never liked it here anyway.</p>
+            </div>
+        </div>
+  
+        // our script would look like this way
+        var parentDiv = document.getElementById("parent");
+        var removeMe = document.getElementById("remove-me");
+        // removes the div with the id "remove-me" from the page.
+        parentDiv.removeChild(removeMe);
+
+#### JavaScript Libraries
+Using JS, you don't have to write everything from scratch yourself. **A JavaScrip library is a collection of prewritten functions and methods that you can use in your scripts to accomplish common tasks or simplify complex ones**.
+- **jQuery**: It is free, open-source, and amploys a syntax that makes it easy to use if you are already handy with CSS, JS and the DOM.
+- **Angular**
+- **REACT**
+- **Node.js**
+And so on.
