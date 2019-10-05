@@ -603,8 +603,154 @@ To show that all components are truely isolated, we can create an `App` componen
             document.getElementById('root')
         );
 Each `Clock` sets up its own timer and updates independently. In React apps, whether a component is stateful or stateless is considered an implementation detail of the component that may change over time. You can use stateless components inside stateful components, and vice versa.
+<hr>
 
+## Handling Events
+- [Passing Arguments to Event Handlers](#passing-arguments-to-event-handlers)
 
+Handling events with React elements is very similar to handling events on DOM elements. There are some synthetic differences:
+- React events are named using `camelCase`, rather than lowercase;
+- With JSX you pass a function as the **event handler**, rather than a string.
 
+for example in HTML
 
+        <button onclick="activateLasers()">
+            Activate Lasers
+        </button>
+while in React,
 
+        <button onClick={activateLasers}>
+            Activate Lasers
+        </button>
+
+Another difference is that you cannot return `false` to prevent dafault bahavior in React. You must call `preventDefault` explicitly. For example, in HTML, to prevent the default link behavior of opening a new page, you can write,
+
+        <a href="#" onclick="console.log('The link was clicked'); return false"> 
+            Click me
+        </a>
+In React, this could instead be,
+
+        function ActionLink(){
+            function handleClick(e){
+                e.preventDefault();
+                console.log('The link was clicked.');
+            }
+            return (
+                <a href="#" onClick={handleClick}>
+                    Click me
+                </a>
+            );
+        }
+Here, `e` is a synthetic event. React defines these synthetic events sccording to the **W3C spec**, so you do not need to worry about cross-browser compatibility.
+
+When using React you should generally not need to call `addEventListener` to add listeners to a DOM element after it is created. Instead, just provide a listener when the element is initially rendered.
+
+When you define a component using an **class**, a common pattern is for an event handler to be a method on the class. For example, this `Toggle` component renders a button that lets the user toggle between `ON` and `OFF` state:
+
+        class Toggle extends React.Component {
+            constructor(props){
+                super(props);
+                this.state = {isToggleOn: true};
+
+                // this binding is necassary to make 'this' work in the callback
+                this.handleClick = this.handleClick.bind(this);
+            }
+
+            handleClick(){
+                this.setState(state ==> ({
+                    isToggleOn: !state.isToggleOn
+                }));
+            }
+
+            render(){
+                return (
+                    <button onClick={this.handleClick}>
+                        {this.state.isToggleOn ? 'ON':'OFF'}
+                    </button>
+                );
+            }
+        }
+
+        ReactDOM.render(
+            <Toggle />,
+            document.getElementById('root')
+        );
+You have to be careful about the meaning of `this`` in JSX callbacks. In JavaScript, class methods are not *bound* by default. If you forget to bind `this.handleClick` and pass it to `onClick`, `this` will be `undefined` when the function is actually called.
+
+### Passing Arguments to Event handlers
+Insider a loop it is common to want to pass an extra parameter to an event handler. For example, if `id` is the row `ID`, either of the following would work:
+
+        <button onClick={(e) ==> this.deleteRow(id, e)}>Delete Row</button>
+        <button onClick={this.deleteRow.bind(this, id)}>Delete Row</button>
+<hr>
+
+## Conditional Rendering
+In React, you can create distinct components that encapsulate behavior you need. Then you can render only some of then, depending on the state of your application.
+
+- [Element Variables](#element-variables)
+- [Inline If with Logical `&&` operator](#inline-if-with-logical-&&-operator)
+- [Inline If-Else with Conditional Operator](#inline-if-else-with-conditional-operator)
+- [Preventing Component from Rendering](#preventing-component-from-rendering)
+Consider the two components:
+
+        function UserGreeting(props) {
+            return <h1>Welcome back!</h1>;
+        }
+
+        function GuestGreeting(props){
+            return <h1>Please sign up.</h1>;
+        }
+We'll create a `Greeting` component that displays either of these components depending on whether a user is logged in:
+
+        function Greeting(props){
+            const isLoggedIn = props.isLoggedIn;
+            if(isLoggedIn){
+                return <UserGreeting />;
+            }
+            return <GuestGreeting />;
+        }
+
+        ReactDOM.render(
+            // try changing to isLoggedIn={true};
+            <Greeting isLoggedIn={false} />,
+            document.getElementById('root')
+        );
+### Element Variables
+You can use variables to store elements. This can help you conditionally render a part of the component while the rest of the output doesn't change.
+
+Consider these two new components `Logout` and `Login` buttons:
+
+        function LoginButton(props){
+            return(
+                <button onClick={props.onClick}>
+                    Login
+                </button>
+            );
+        }
+
+        function LogoutButton(props){
+            return (
+                <button onClick={props.onClick}>
+                    Logout
+                </button>
+            );
+        }
+We will create a stateful components called `LoginControl`. It will render either <LoginButton /> or `<LogoutButton />` depending on its current state.
+
+        class LoginControl extends React.Component {
+            constructor(props){
+                
+            }
+
+            handleLoginClick(){
+
+            }
+
+            handleLogoutClick(){
+
+            }
+
+            render(){
+
+            }
+        }
