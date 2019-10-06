@@ -1259,12 +1259,11 @@ For most part, fixed positioning works just like absolute positioning. The signi
 
 ## Page Layout With CSS
 - [Page Layout Strategies](#page-layout-strategies)
-- [Page Layout Techniques](#page-layout-techniques)
 - [Multicolumn Layouts Using Floats](#multicolumn-layouts-using-floats)
 - [Positioned Layout](#positioned-layout)
 - [Top-to-Bottom Column Backgrounds](#top-to-bottom-column-backgrounds)
 
-#### Page Layout Strategies
+### Page Layout Strategies
 As you know, web pages appear on browsers of all sizes, from tiny phone screens to cinema displays. In addition, users can resize their text, which has an impact on the layout of the page. Over time several standard page layout approaches has emerged that address these issues in various ways:
 
 - [**Fixed layouts**](#fixed-layouts) stay put at a specific pixel width regardless of the size of the browser window or text size.
@@ -1272,13 +1271,92 @@ As you know, web pages appear on browsers of all sizes, from tiny phone screens 
 - [**Elastic layouts**](#elastic-layouts) resize proportionally based on the size of the text.
 - [**Hybrid layouts**](#hybrid-layouts) combine fixed and scalable areas.
 
-##### Fixed Layouts
+#### Fixed Layouts
 **Intro**: they are created as a specific pixel width as determined by the designer. They allow the designer to control the relationship of page elements, alignment, and line lengths. This layout approach became popular due to the fact that folks have traditionally viewed the Web promarily on desktop monitors with ample real estate, and web designer were keen on reproducing designs that looked exactly the same on every screen. But time is changing.
 
 When you design a new page to be a specific width, you need to decide a couple of things. First, you need to **pick the width**, usually based on common monitor resolution. You also need to decide **where the fixed-width layout should be positioned in the browser window**. By default, it stays on the left edge of the browser, withr the extra space to the right of it. You can also center the page, splitting the extra space over left and right margins which may make the page look as though it better fits the browser window.
 
 **One of our main concerns** with using fixed layouts is that is the user's browser window is not as wide as the page, the content on the right edge of the page will be hidden. Although it is possible to scroll horizontally, it may not always be clear that there is more content there in the first place. In addtion, although the structure of the page doesn't change, if a user has text set to a very large size to make it easier to read, there may be very few words on a line and the layout may look awkward or break altogether.
 
+Here are the pros and cons of the fixed-width strategy:
 
+pros | cons
+---|---
+the layout is predictable and offers better control over line length. | content on the right edge will be hidden if the browser window is smaller than the page.
+it is easier to design and produce. | there may be an awkward amount of left over space on large screens. Line lengths may grow awkwardly short at very large text sizes.
+it behaves the way the majority of web pages behave as of this writing. But that may change as users visit the web primarily on devices other than the desktop.| takes control away from the user.
 
+##### How to create fixed-width layouts
+**Fixed-width layouts are created by specifying width values in pixel units**. Typically, the content of the entire page is put into a **div** (often named "content", "container", "wrapper", or "page") that can then be set to a specific pixel width. This **div** may also be centered in the browser window.
 
+#### Fluid Page Design
+The page area and columns within the page get wider or narrower to fill the available space in the browser window. In other words, they follow the default behavior of the normal flow. There is no attempt to control the width of the content or line breaks; the text is permitted to reflow as required and as is natural to the medium.
+
+**Fluid layouts are a cornerstone of the responsive web design technique. Now that web designers are coming to terms with the vast variaty of browser window and screen sizes, particularly those smaller than the traditional desktop monitor, many are moving to designs that flex to fill the browser width, whatever that might be.**
+
+Here are also pros and cons.
+
+pros | cons
+---|---
+Fluid layouts keep with the spirit and nature of the medium.| On large monitors, line lengths can get very long and uncomfortable to read.
+They avoid potentially awkward empty space because the text fills the window.| They are less predictable. Elements may be too spread out or too scramped at extreme browser dimensions.
+On desktop browsers, users can control the width of the window and content.| It may be more difficult to archieve whitespace.
+No horizontal scrollbars.| There is more math involved in calculating measurements.
+
+##### How to create fluid layouts
+**Create a fluid layout be specifying width in percentage values.** You may also simply omit the `width` attribute. in which case the `width` will be set to the dafault `auto` setting and the element will fill the available wifth of the window or other containing element.
+
+In the example of two-column layout, the `width` of the each **div** has been specified as a percentage of the available page width (such as 70% and 25%).
+
+        div#main {
+            width: 70%;
+            margin-right: 5%;
+            float: left;
+            background: yellow;
+        }
+
+        dix#extras {
+            width: 25%;
+            float: left;
+            background: orange;
+        }
+
+#### Elastic Layouts
+This approach marries resizable text with predictable line lengths. Elastic layouts expand or contract with the size of the text. If the user makes the text larger, the box that contains it expands proportionally. The result is that line lengths (in terms of workds or characters per line) stay the same regardless of the text size. This is an advantage over fluid layouts, where line lengths can get too long, and fixed layouts, where very large text may result in awkwardly few characters per line.
+
+**The full-page zoom feature offered by most current browsers has stolen some of elastic design's thunder**. Now, all web pages appear to scale up proportionally, but elastic layouts can still address issues caused by users making changes to their default browser font size.
+
+Here are the pros and cons
+
+pros | cons
+---|---
+Provides a consistent layout experience while allowing flexibility in text size. |Images and videos do not lend themselves to automatic rescaling along with the text and the rest of the layout (but there are methods to achieve this).
+Tighter control over line lengths than liquid and fixed layouts.| The width of the layout might exceed the width of the browser window at largest text sizes.
+--| Not as useful for addressing device and browser size variaty.
+--| More complicated to create than fixed-width layouts.
+
+##### How to Create Elastic Layouts
+**The key to elastic layouts is the `em`, the unit of measurement that is based on the size of the text**. For example, for an element with 16-pixel text, an `em` is 16 pixels. It is common to specify font-size in `em`s. In elastic layouts, the dimensions of containing elements are specified in `em`s as well. That is how the widths can respond to the text size. For example, if the body text size is set to 16 pixels, and the page is set to `40em`, the resulting page width would be 640 pixels. If the user resizes the text up to 20 pixels, the page grows to 800 pixels.
+
+#### Hybrid Layouts
+Layouts that uses a combination of pixel, percentage, and `em` measurements are sometimes called `hybrid layouts`. In many scenarios, it makes sense to mix fixed and scalable content areas. For example, you might have a sidebar that contains a stack of ad banners that must stay a particular size. You could specify that sidebar at a particular pixel width and allow the column next to it to resize to fill the remaining space. You may remember that we created a page like that.
+
+        div#main{
+            width: auto;
+            position: absolute;
+            top: 0;
+            left: 225px;
+            background: yellow;
+        }
+
+        div#extras{
+            width: 200px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: orange;
+        }
+### Multicolumn Layouts Using Floats
+Floats are the primary tool for creating columns on web pages. As a tool, it ls flawed. The advantages that floats have over absolute positioning for layout are that they prevent content from overlapping other content, and they make it easier to keep footer content at the bottom of the page. The drawback is that they are dependent on the order in which the elements appear in the source, although there is a workaround using negative margins.
+
+The following examples reveal the general strategy for approaching two- and three-column layouts using floats and should serve as a good head start toward implementing your own layouts.
