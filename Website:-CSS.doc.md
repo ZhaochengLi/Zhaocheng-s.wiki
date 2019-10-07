@@ -27,7 +27,7 @@ Cascading Style Sheets (CSS) is the W3C standard for defining the presentation o
 
 - In CSS terminology, the two main sections of a rule are the **selector** that identifies the element or elements to be affected, and the **declaration** that provides the rendering instructions.
 
-- The **declaration**, in turn, is made up of a property (such as **color**) and its **value** (**green**), separated by a colon and a space.
+- The **declaration**, in turn, is made up of a property (such as `color`) and its **value** (**green**), separated by a colon and a space.
 
         selector {property: values;} // or
         selector {
@@ -36,7 +36,7 @@ Cascading Style Sheets (CSS) is the W3C standard for defining the presentation o
             proeprty3: value3;
             }
 
-3. Attaching the styles to the document. We embedded the style sheet right in the document using the **style** element. That is just one of the three ways that style information can be applied to an HTML document.
+3. Attaching the styles to the document. We embedded the style sheet right in the document using the `style` element. That is just one of the three ways that style information can be applied to an HTML document.
 - External style sheets. An external style sheet is a separate, text-only document that contains a number of style rules. It must be named with the *.css* suffix.
 - Embedded style sheets. This is placed in a document using the **style** element, and its rules apply only to that document. **The style element must be placed in the head of the document**.
 
@@ -64,11 +64,11 @@ Cascading Style Sheets (CSS) is the W3C standard for defining the presentation o
 - Browser default settings
 - User style settings (set in a browser as a "reader style sheet")
 - Linked external style sheet (added with the **link** element)
-- Imported style sheets (added with the **@import** function)
+- Imported style sheets (added with the **`@import`** function)
 - Embedded style sheets (added with the **style** element)
 - Inline style information (added with the **style** attribute in an opening tag)
-- Any style rule marked **!important** by the author
-- Any stile rule marked **!important** by the reader (user)
+- Any style rule marked **`!important`** by the author
+- Any stile rule marked **`!important`** by the reader (user)
 
 **Rule Order**: if there are conflicts within style rules of identical weight, whichever one comes last in the list "wins". For example,
 
@@ -95,7 +95,7 @@ Cascading Style Sheets (CSS) is the W3C standard for defining the presentation o
 - [Text Shadow](#text-shadow)
 - [Changing List Bullets and Numbers](#changing-list-bullets-and-numbers)
 
-#### The Font Properties
+### The Font Properties
 At a glance, the font-related properties:
 - [`font-family`](#font-family)
 - [`font-size`](#font-size)
@@ -104,7 +104,7 @@ At a glance, the font-related properties:
 - [`font-variant`](#font-style)
 - [`font`](#font)
 
-##### `font-family`**
+#### **`font-family`**
 It is used to specify a font or list of fonts (known as a font stack).
 - Value: one or more font or generic font family names, separated by commas / inherit
 - Default: depends on the browser
@@ -129,7 +129,7 @@ It is used to specify a font or list of fonts (known as a font stack).
 
         Monospace: "Andale Mono WT", "Andale Mono", "Lucida Console", "Liberation Mono", "Courier New", Courier, Monospace;
 
-##### `font-size` 
+#### **`font-size`** 
 It is used to specify the size of the text.
 - Value: length unit / pertentage / xx-small / x-small / small / medium / large / x-large / xx-large / smaller / larger / inherit
 - Default: medium
@@ -161,7 +161,7 @@ It is used to specify the size of the text.
 
 **Keywords**, they are predefined absolute keywords: xx-large, x-large, large, medium, small, x-small, xx-small. The keywords *do not correspond to particular measurements, but rather are scaled consistently in relation to one another*. *medium* is set as default in current browser. The relative keywords, *larger* and *smaller*, are used to shift the size of text relative to the size of the parent element text. The exact amount of the size change is determined by each browser and is out of control.
 
-##### `font-weight`
+#### **`font-weight`**
 - Value: normal / bold / bolder / lighter / 100 / 200 / 300 / ... / 900 / inherit
 - Default: normal
 - Applies to: all elements
@@ -170,7 +170,7 @@ It is used to specify the size of the text.
 
         dt {font-weight: bold;}
 
-##### `font-style` 
+#### **`font-style`** 
 - Value: normal / italic / oblique / inherit
 - Default: normal 
 - Applies to: all elements
@@ -179,14 +179,14 @@ It is used to specify the size of the text.
   
         strong {font-style: italic;}
 
-##### `font-variant`
+#### **`font-variant`**
 This is a separate font design that uses **small uppercase-type letters in place of lowercase letter designs**.
 - Value: normal / small-caps / inherit
 - Default: normal
 - Applies to: all elements
 - Inherits: yes
 
-##### `font`
+#### **`font`**
 This is a shortcut.
 - Value: *font-style font-weight font-variant font-size/line-height font-family* / inherit
 - Default: depends on default value for each proprty listed
@@ -196,9 +196,9 @@ This is a shortcut.
 
         h3 { font: oblique bold small-caps 1.5em/1.8em Verdana sans-serif; }
 
-#### Changing Text Colors
+### Changing Text Colors
 
-##### `color`:
+#### **`color`**:
 - Value: color value (name or numeric)
 - Default: depends on the browser and user's preferences
 - Applies to: all elements
@@ -208,7 +208,7 @@ This is a shortcut.
         h1 {color gray;}
         h1 {color #666666;}
 
-#### A Few More Selector Types
+### A Few More Selector Types
 - **Element selectors**
 
         p {color: navy;}
@@ -252,9 +252,9 @@ This is a shortcut.
 - Contextual selectors
 - Individual element selectors
 
-#### Text Line Adjustments
+### Text Line Adjustments
 
-##### line-height: to specify a "minimum" distance because it you put a tall image or large characters on a line, the height of that line will expand to accommodate it.
+#### **`line-height`**: to specify a "minimum" distance because it you put a tall image or large characters on a line, the height of that line will expand to accommodate it.
 - Value: number / leangth measurement / percentage / normal / inherit
 - Default: normal
 - Applies to: all elements
@@ -265,7 +265,7 @@ This is a shortcut.
         p {line-height: 2em;}
         p {line-height: 150%;}
 
-##### text-indent: it indents the first line of text by a specified amount.
+#### **`text-indent`**: it indents the first line of text by a specified amount.
 - Value: length measurement / percentage / inherit
 - Default: 0
 - Applies to: block-level elements, table cells, and inline blocks
@@ -276,7 +276,7 @@ This is a shortcut.
         p#2 {text-indent: 25%;}
         p#3 {text-indent: -35px} // other direction
 
-##### text-align: horizontal alignment
+#### **`text-align`**: horizontal alignment
 - Value: left / right / center / justify / inherit
 - Default: *left* for languages that read left to right; *right* for languages that read right to left
 - Applies to: block-level elements, table cells, and inline blocks
@@ -287,9 +287,9 @@ This is a shortcut.
     - **text-align: center**: centers text in the text block;
     - **text-align: justify**: aligns text on both left and right margins;
 
-#### Underlines and Other Decorations
+### Underlines and Other Decorations
 
-##### text-decoration: to put a line under, or through text
+#### **`text-decoration`**: to put a line under, or through text
 Value: none / underline / overline / line-through / blink
 Default: none
 Applies to: all elements
@@ -298,42 +298,42 @@ Examples:
 
         a {text-decoration: blink;} // makes text flash on and off
 
-##### text-transform:
-Value: none / capitalize / lowercase / uppercase / inherit
-Default: none
-Applies to: all element
-Inherits: yes
-Examples: 
+#### **`text-transform`**:
+- Value: none / capitalize / lowercase / uppercase / inherit
+- Default: none
+- Applies to: all element
+- Inherits: yes
+- Examples: 
     - text-transform: capitalize // capitalizes the fitst letter of each word
 
-#### Spaced Out
+### Spaced Out
 
-##### letter-spacing: to insert space between letters
-Values: length measurement / normal / inherit
-Default: normal
-Applies to: all elements
-Inherits: yes
-Examples:
+#### **`letter-spacing`**: to insert space between letters
+- Values: length measurement / normal / inherit
+- Default: normal
+- Applies to: all elements
+- Inherits: yes
+- Examples:
 
         p {letter-spacing: 8px;}
 
-##### word-spacing: to insert space between words
-Values: length measurement / normal / inherit
-Default: normal
-Applies to: all elements
-Inherits: yes
-Examples:
+#### **`word-spacing`**: to insert space between words
+- Values: length measurement / normal / inherit
+- Default: normal
+- Applies to: all elements
+- Inherits: yes
+- Examples:
 
         p {word-spacing: 1.5em;}
 
-#### Text Shadow
+### Text Shadow
 
-##### text-shadow: text shadows are drawn behind the text but in front of the background and border if there is one.
-Values: 'horizontal offset' 'vertical offset' 'blur radius' 'color' / none
-Default: none
-Applies to: all elements
-Inherits: yes
-Examples:
+#### **`text-shadow`**: text shadows are drawn behind the text but in front of the background and border if there is one.
+- Values: 'horizontal offset' 'vertical offset' 'blur radius' 'color' / none
+- Default: none
+- Applies to: all elements
+- Inherits: yes
+- Examples:
 
         h1 {
              color: darkgreen;
@@ -342,21 +342,21 @@ Examples:
 
 **There are some predefined beautiful templates online, you can browse if you need.**
 
-#### Changing List Bullets and Numbers
+### Changing List Bullets and Numbers
 
-##### list-style-type: to select the type of marker that appears before each list item.
+#### **`list-style-type`**: to select the type of marker that appears before each list item.
 - Values: none / disc / circle / square / decimal / decimal-leading-zero / lower-alpha / upper-alpha / lower-latin / upper-latin / lower-roman / upper-roman / lower-greek / inherit
 - Default: disc
 - Applies to: ul, ol, and li (or elements whose display value is *list-item*)
 - Inherits: yes
 
-##### list-style-position: to pull the bullet inside the content area so it runs into the list content.
+#### **`list-style-position`**: to pull the bullet inside the content area so it runs into the list content.
 - Values: inside / outside / inherit
 - Default: outside
 - Applies to: ul, ol, and li (or ... *list-item*)
 - Inherits: yes
 
-##### list-style-image: to use your own image as a bullet
+#### **`list-style-image`**: to use your own image as a bullet
 - Values: url / none / inherit
 - Default: none
 - Applies to: ... ... same as above
@@ -369,8 +369,7 @@ Examples:
              list-style-type: circle;
              list-style-position: outside;
         }
-
-<br>
+<hr>
 
 ## Colors and Backgrounds
 - [Specifying Color Values](#specifying-color-values)
